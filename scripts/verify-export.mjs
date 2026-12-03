@@ -247,7 +247,10 @@ try{
  check(await np.locator("header details").getAttribute("open")===null,"Escape did not close navigation");
  check(await np.locator("header summary").evaluate(el=>el===document.activeElement),"Menu Escape focus not restored");
  await np.locator("header summary").click();
- await np.locator("main h1").click();
+ // The dropdown overlays the heading; click an actually exposed point outside its bounds.
+ const menuBounds=await np.locator("header details>div").boundingBox();
+ check(menuBounds&&menuBounds.y+menuBounds.height+20<844,"No exposed outside-click target");
+ await np.mouse.click(195,menuBounds.y+menuBounds.height+20);
  check(await np.locator("header details").getAttribute("open")===null,"Outside click did not close navigation");
  await np.locator("header summary").click();
  await np.setViewportSize({width:1440,height:900});
@@ -269,6 +272,27 @@ try{
  check((await cp.evaluate(()=>navigator.clipboard.readText())).includes("A fictional brief for clipboard verification."),"Clipboard content incorrect");
  check(!copy.problems.length,JSON.stringify(copy.problems));await copy.context.close();
  report.interactions.push("Draft review focus and actual clipboard copy passed; no message sent.");
+ // Confirm the demo access pages and clipboard behavior without connecting to live applications.
+ for(const route of [routes[2],routes[3],routes[4]]){
+   const s=await open(390,844,{permissions:["clipboard-read","clipboard-write"]});await load(s,route);
+   const section=s.page.locator("#demo-access");
+   check(await section.count()===1,"Demo access missing "+route.path);
+   const live=section.getByRole("link",{name:/Explore live demo/});
+   check((await live.getAttribute("href")).startsWith("https://"),"Hosted URL missing");
+   check(await live.getAttribute("target")==="_blank","Live project should open separately");
+   if(route.name==="taskly-case"){
+     check(await section.locator(".demo-credentials").count()===0,"Invented Taskly account");
+     check((await section.innerText()).includes("does not currently have a shared demo account"),"Taskly access note missing");
+   }else{
+     const code=section.locator("dd code");
+     check(await code.count()===2,"Two demo fields required");
+     await section.getByRole("button",{name:"Copy demo password"}).click();
+     await section.getByText("Password copied.",{exact:true}).waitFor();
+     check(await s.page.evaluate(()=>navigator.clipboard.readText())===await code.nth(1).innerText(),"Demo clipboard mismatch");
+   }
+   check(!s.problems.length,JSON.stringify(s.problems));await s.context.close();
+ }
+ report.interactions.push("Hosted project links, correct demo-account availability and password copy tested locally without signing into hosted services.");
  const notfound=await fetch(origin+"/unavailable-route/");check(notfound.status===404&&(await notfound.text()).includes("Page not found."),"404 route failed");
  check(readFileSync(join(root,"robots.txt"),"utf8").includes("Disallow: /"),"Preview robots guard missing");
  check(readFileSync(join(root,"_headers"),"utf8").includes("X-Robots-Tag: noindex"),"Preview response guard missing");
