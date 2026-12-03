@@ -246,3 +246,6 @@ header summary{min-width:44px;justify-content:center}
 .brief-form button.btn{border:0;cursor:pointer;justify-content:center}
 .brief-form .draft-output{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--white);padding:16px;border:1px solid var(--rule);font:inherit;min-height:96px}
 @media(max-width:899px){.inner-hero h1{margin-top:24px}.inner-hero .main{margin-top:24px}.service-detail{display:block;padding:24px 0 40px}.service-detail .service-title{margin:12px 0 16px}.brief-grid{display:block}.brief-form{margin-top:40px}.form-pair{grid-template-columns:1fr}}
+
+.service-detail .service-title{font-size:clamp(32px,3vw,52px);line-height:1.08;overflow-wrap:anywhere}
+.brief-help .meta a{overflow-wrap:anywhere;word-break:break-word}

@@ -6,7 +6,7 @@ import {execFileSync} from "node:child_process";
 import {chromium} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const root=resolve("out"), output=resolve("test-results/phase-2");
+const root=resolve("out"), output=resolve("test-results/phase-3");
 mkdirSync(output,{recursive:true});
 const manifest=JSON.parse(readFileSync("docs/phase-1/captures/manifest.json","utf8"));
 const assets=new Map(manifest.files.map(f=>[f.file,f]));
@@ -29,7 +29,17 @@ const report={complete:false,sourceCommit:execFileSync("git",["rev-parse","HEAD"
 const checkpoint=()=>writeFileSync(join(output,"verification.json"),JSON.stringify(report,null,2)+"\n");
 checkpoint();
 const check=(ok,message)=>{if(!ok)throw Error(message)};
-const routes=[{name:"homepage",path:"/"},{name:"support-case",path:"/work/ai-support-desk/"}];
+const routes=[
+ {name:"homepage",path:"/",count:5},
+ {name:"work",path:"/work/",count:3},
+ {name:"support-case",path:"/work/ai-support-desk/",count:5},
+ {name:"taskly-case",path:"/work/taskly/",count:4},
+ {name:"chatflow-case",path:"/work/chatflow/",count:4},
+ {name:"services",path:"/services/",count:0},
+ {name:"about",path:"/about/",count:0},
+ {name:"contact",path:"/contact/",count:0},
+ {name:"privacy",path:"/privacy/",count:0}
+];
 const sizes=[320,390,600,768,899,900,1024,1280,1440,1920];
 let browser;
 async function open(width,height,opts={}){
@@ -53,6 +63,7 @@ async function load(s,route){
   await s.page.goto(origin+route.path,{waitUntil:"networkidle"});
   await s.page.evaluate(()=>document.fonts.ready);
   if(route.name==="homepage")await s.page.getByRole("tab",{name:"Covered"}).waitFor({state:"visible"});
+  if(route.name==="contact")await s.page.getByRole("button",{name:"Prepare email draft"}).waitFor({state:"visible"});
 }
 async function images(s){
   await s.page.evaluate(async()=>{for(const im of document.images)im.loading="eager";await Promise.all([...document.images].map(im=>im.decode()));});
@@ -64,7 +75,7 @@ async function geometry(s,width,route){
     return {scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,h1:document.querySelectorAll("h1").length,
       robots:document.querySelector('meta[name="robots"]')?.content,
       images:[...document.querySelectorAll(".shot img")].map(im=>({file:new URL(im.currentSrc).pathname.split("/").at(-1),loaded:im.complete&&im.naturalWidth>0,w:im.getBoundingClientRect().width,h:im.getBoundingClientRect().height,alt:im.alt,caption:im.closest("figure")?.innerText||""})),
-      small:[...document.querySelectorAll("a,button,summary")].filter(visible).filter(e=>!e.classList.contains("skip-link")).map(e=>({text:e.innerText,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})).filter(e=>e.w<43.5||e.h<43.5),
+      small:[...document.querySelectorAll("a,button,summary,input,select,textarea")].filter(visible).filter(e=>!e.classList.contains("skip-link")).map(e=>({text:e.innerText,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})).filter(e=>e.w<43.5||e.h<43.5),
       activeAnimations:document.getAnimations().filter(a=>a.playState==="running").length,
       broken:[...document.querySelectorAll('a[href^="#"]')].filter(a=>a.hash.length>1&&!document.getElementById(a.hash.slice(1))).map(a=>a.hash)
     };
@@ -72,7 +83,7 @@ async function geometry(s,width,route){
   check(info.scrollWidth<=width+1&&info.bodyWidth<=width+1,route.name+" "+width+" overflow "+JSON.stringify(info));
   check(info.h1===1,"Expected exactly one h1");
   check(info.robots?.includes("noindex"),"Preview indexing guard missing");
-  check(info.images.length===5,"Unexpected product image count: "+info.images.length);
+  check(info.images.length===route.count,route.name+" unexpected product image count: "+info.images.length);
   for(const im of info.images){const m=assets.get(im.file);check(m&&im.loaded&&im.alt&&im.caption.includes("synthetic demo data"),"Invalid image "+JSON.stringify(im));check(Math.abs(im.w/im.h-m.width/m.height)<.015,"Distorted image "+im.file);check(im.w>0&&im.w<=width,"Wrong image size");if(width<900)check(!im.file.includes("-desktop"),"Mobile downloaded a desktop asset");}
   check(!info.small.length,route.name+" "+width+" small controls: "+JSON.stringify(info.small));
   check(!info.broken.length,"Broken fragment "+JSON.stringify(info.broken));
@@ -113,8 +124,9 @@ try{
  await tabs.nth(2).press("ArrowRight");check(await tabs.nth(0).getAttribute("aria-selected")==="true","Keyboard wrap");
  await p.locator("summary").click();check(await p.locator("header details").getAttribute("open")!==null,"Menu failed");
  await p.getByRole("navigation",{name:"Mobile navigation"}).getByRole("link",{name:"Work",exact:true}).click();
+ await p.waitForURL("**/work/");
  check(await p.locator("header details").getAttribute("open")===null,"Menu did not close after selecting a link");
- await p.getByRole("link",{name:"Read the case study",exact:true}).click();
+ await p.getByRole("link",{name:"Read the AI Support Desk case study",exact:true}).click();
  await p.waitForURL("**/work/ai-support-desk/");
  check(await p.getByRole("heading",{name:"AI Support Desk",exact:true,level:1}).count()===1,"Case navigation failed");
  check(!mobile.problems.length,JSON.stringify(mobile.problems));report.interactions.push("Three scenarios, arrow-key navigation, mobile menu close and real case study navigation passed.");await mobile.context.close();
@@ -124,6 +136,46 @@ try{
  for(const width of [390,1440]){
    const s=await open(width,width===390?844:900,{reducedMotion:"no-preference"});await load(s,routes[0]);await s.page.locator("#work .hero-plate").scrollIntoViewIfNeeded();await s.page.waitForTimeout(900);check(await s.page.locator("#work .hero-plate .shot").evaluate(e=>getComputedStyle(e).opacity==="1"),"Motion left evidence hidden");check(!s.problems.length,JSON.stringify(s.problems));report.interactions.push("Motion finishes visible at "+width+"px.");await s.context.close();
  }
+ // Verify all local links resolve, including cross-page fragments. Do not visit external services.
+ const localLinks=new Set();
+ for(const route of routes){
+   const s=await open(390,844);await load(s,route);
+   const links=await s.page.locator("a[href]").evaluateAll(as=>as.map(a=>a.href).filter(h=>h.startsWith(location.origin+"/")));
+   for(const link of links)localLinks.add(link);
+   await s.context.close();
+ }
+ for(const href of localLinks){
+   const u=new URL(href);const response=await fetch(u.origin+u.pathname);
+   check(response.ok,"Broken local route "+u.pathname);
+   if(u.hash){
+     const html=await response.text();const id=decodeURIComponent(u.hash.slice(1));
+     check(html.includes('id="'+id+'"'),"Broken cross-page anchor "+u.pathname+u.hash);
+   }
+ }
+ report.interactions.push("All "+localLinks.size+" distinct internal links and cross-page fragments resolve.");
+ const form=await open(390,844);await load(form,routes[7]);const fp=form.page;
+ const prepare=fp.getByRole("button",{name:"Prepare email draft"});
+ await prepare.click();
+ check(await fp.locator("#brief-name").evaluate(e=>!e.validity.valid),"Required name not validated");
+ check(await fp.getByRole("link",{name:"Open email app"}).count()===0,"Draft generated with invalid input");
+ await fp.getByLabel("Your name (required)").fill("Avery Example");
+ await fp.getByLabel("Email (required)").fill("avery@example.com");
+ await fp.getByLabel("What are you working on?").selectOption("AI and workflow automation");
+ await fp.getByLabel("Timing (optional)").fill("Next month");
+ await fp.getByLabel("Tell me about the project (required)").fill("A fictional support workflow & an existing dashboard.");
+ const requestsBefore=form.requests.size;
+ await prepare.click();
+ check((await fp.getByRole("status").innerText()).includes("Nothing has been sent"),"Draft status unclear");
+ const draft=await fp.getByRole("link",{name:"Open email app"}).getAttribute("href");
+ check(draft.startsWith("mailto:hello@denzelshato.com?")&&decodeURIComponent(draft).includes("A fictional support workflow & an existing dashboard."),"Incorrect mailto draft");
+ check(form.requests.size===requestsBefore,"Form caused a network request");
+ await fp.getByLabel("Timing (optional)").fill("Still exploring");
+ check(await fp.getByRole("link",{name:"Open email app"}).count()===0,"Stale draft retained");
+ check(!form.problems.length,JSON.stringify(form.problems));await form.context.close();
+ const contactNojs=await open(390,844,{javaScriptEnabled:false});await contactNojs.page.goto(origin+"/contact/");
+ check(await contactNojs.page.locator('a[href="mailto:hello@denzelshato.com"]').count()>0,"No-JS email fallback missing");
+ check(await contactNojs.page.locator("form").count()===0,"No-JS form could submit unexpectedly");await contactNojs.context.close();
+ report.interactions.push("Enquiry validation, local draft composition, stale-draft invalidation and no-JS email fallback passed; no email was sent.");
  const notfound=await fetch(origin+"/unavailable-route/");check(notfound.status===404&&(await notfound.text()).includes("Page not found."),"404 route failed");
  check(readFileSync(join(root,"robots.txt"),"utf8").includes("Disallow: /"),"Preview robots guard missing");
  check(readFileSync(join(root,"_headers"),"utf8").includes("X-Robots-Tag: noindex"),"Preview response guard missing");
