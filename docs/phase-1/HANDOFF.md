@@ -11,19 +11,19 @@ Branch: `phase-1/content-and-art-direction` (from `phase-0/truth-and-fixes`). No
 Broader headline; commercial homepage copy with detailed caveats moved to the case study and project notes; "self-taught" removed; italic accents, numerals, ink-blue contact field and safeguarded motion; trace outcomes labeled simulated; Cloudflare, Zoho (`hello@denzelshato.com`), Cal.com and hidden pricing recorded as approved; WhatsApp secondary.
 
 ## Product image preparation (2026-12-03)
-All three capture workflows succeeded. 24 verified lossless WebP assets are now in `captures/`, with original capture provenance in `captures/manifest.json` and placement guidance in `captures/README.md`. The 22 matching uncropped images are 56% smaller than the source PNGs; two separate escalation-reason crops retain actual source pixels. The homepage and case-study mockups are unchanged and still require integration. No production changes, deployment or live-service verification.
+All three capture workflows succeeded. 24 verified lossless WebP assets are now in `captures/`, with original capture provenance in `captures/manifest.json` and placement guidance in `captures/README.md`. The 22 matching uncropped images are 56% smaller than the source PNGs; two separate escalation-reason crops retain actual source pixels. Both mockups now contain the actual product imagery. The generated HTML and preview PNGs passed the 20 viewport checks in `mockups/previews/verification.json`. No production changes, deployment or live-service verification.
 
 ## Status against acceptance criteria
 | Criterion | Status |
 |---|---|
 | Copy complete, no placeholders | Revised; awaiting approval (`decisions.md`) |
-| Designs at both viewports | Ready for review, with labeled capture plates in place of product screenshots |
-| Product screenshots, free of personal data | **Assets prepared and committed.** Integration and visual approval outstanding. See `assets.md` and `captures/README.md`. |
+| Designs at both viewports | Rendered with genuine product imagery; visual direction approved by the owner in chat on 2026-12-03 |
+| Product screenshots, free of personal data | **Assets integrated and visual direction approved.** See `assets.md` and `captures/README.md`. |
 | Reply trace matches workflow | Routing unchanged; labeled as simulation |
 | Type, color, spacing, motion documented | Done |
 | Hosting, email, booking | Approved; none set up yet |
 
-**Phase 1 is not complete until the required captures are in the designs and the remaining approvals are given.**
+**Visual direction approved; Phase 2 implementation authorized.** The remaining copy and service commitments in `decisions.md` are not silently approved by that visual approval.
 
 ## Verification, revision 2
 - Mockups: no horizontal overflow or script errors at 1440 and 390; no external requests on load; no link or button under 44px high.
@@ -33,7 +33,7 @@ All three capture workflows succeeded. 24 verified lossless WebP assets are now 
 ## Next steps
 1. Dee answers the open items in `decisions.md`; set up the Zoho mailbox and Cal.com, and add the booking link once its URL exists.
 2. Use the committed synthetic-data screenshots in `docs/phase-1/captures/`; review their mapping and caveats in `captures/README.md`.
-3. Replace the `cap(...)` plates in `mockups/build.py` with those images, separate responsive views and meaningful captions. Use the reason crops alongside the draft, not as a fabricated composite; refresh both sets of preview PNGs.
+3. Product plates and both preview sets have been integrated and rendered.
 4. Rebuild: `npm pack @fontsource-variable/schibsted-grotesk@5.3.0 @fontsource-variable/newsreader@5.3.0 @fontsource/ibm-plex-mono@5.3.0` in a temp folder, unpack each into a folder named after its tarball (versions are in the paths in `build.py`; Plex was fetched as 5.3.0), then `FONTS_DIR=<that folder> python3 docs/phase-1/mockups/build.py`. The tarballs are not project dependencies.
 5. Edit copy in both `copy.md` and `build.py`.
-6. Do not start Phase 2 before approval.
+6. Phase 2 proceeds on its separate branch following the visual approval; unresolved launch items remain.

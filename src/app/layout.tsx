@@ -17,6 +17,7 @@ export const metadata: Metadata={
 export const viewport: Viewport={themeColor:"#F4F5F3"};
 export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en-US" className={`${sg.variable} ${nr.variable} ${pm.variable}`}><body>
+    <noscript><style>{".trace-pending .tabs{display:none}.trace-pending .trace-panel:not(#s1){display:block}.trace-pending .trace-fallback-label{display:block}"}</style></noscript>
     <a href="#main-content" className="skip-link">Skip to content</a>
     <SiteHeader />
     <main id="main-content" tabIndex={-1}>{children}</main>

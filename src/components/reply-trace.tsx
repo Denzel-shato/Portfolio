@@ -34,10 +34,10 @@ export function ReplyTrace(){
     const next=({ArrowRight:(index+1)%3,ArrowLeft:(index+2)%3,Home:0,End:2} as Record<string,number>)[event.key];
     if(next!==undefined){event.preventDefault();select(next,true)}
   }
-  return <div className="plate" id="tr">
-    {ready&&<div className="tabs" role="tablist" aria-label="Scenario">{scenarios.map((s,i)=><button type="button" role="tab" id={"t-"+s.id} key={s.id} ref={el=>{tabs.current[i]=el}} aria-controls={s.id} aria-selected={selected===i} tabIndex={selected===i?0:-1} onClick={()=>select(i)} onKeyDown={e=>keyboard(e,i)}>{s.title}</button>)}</div>}
+  return <div className={ready?"plate":"plate trace-pending"} id="tr">
+    <div className="tabs" role="tablist" aria-label="Scenario">{scenarios.map((s,i)=><button type="button" role="tab" id={"t-"+s.id} key={s.id} ref={el=>{tabs.current[i]=el}} aria-controls={s.id} aria-selected={selected===i} tabIndex={ready&&selected===i?0:-1} disabled={!ready} onClick={()=>select(i)} onKeyDown={e=>keyboard(e,i)}>{s.title}</button>)}</div>
     {scenarios.map((s,i)=><div className="trace-panel" id={s.id} key={s.id} role={ready?"tabpanel":undefined} aria-labelledby={ready?"t-"+s.id:undefined} hidden={ready&&selected!==i} tabIndex={ready?0:undefined}>
-      {!ready&&<h3 className="trace-fallback-label">{s.title}</h3>}
+      <h3 className="trace-fallback-label">{s.title}</h3>
       <div key={s.id+sequence} className={ready&&selected===i&&sequence>0?"play":""}><ScenarioContent scenario={s}/></div>
     </div>)}
   </div>

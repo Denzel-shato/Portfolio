@@ -208,3 +208,10 @@ footer .wrap a{min-height:44px}
 @keyframes rule-draw{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
 @media(max-width:899px){.wrap{padding-inline:clamp(20px,4vw,32px)}.trace-fallback-label{margin-inline:16px}header details .mobile-navigation{display:flex;flex-direction:column;gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Avoid a three-panel layout shift during hydration; the noscript rule restores every panel. */
+.trace-pending .trace-panel:not(#s1){display:none}
+.trace-fallback-label{display:none}
+nav a,details a,.more,footer a{min-width:44px}
+.trace-panel .row:last-child{border-bottom:0}
+@media(max-width:899px){.cs thead{display:table-header-group;position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
