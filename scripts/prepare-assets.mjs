@@ -12,6 +12,13 @@ for(const f of manifest.files){
   if(data.length!==f.bytes||createHash("sha256").update(data).digest("hex")!==f.sha256)throw Error("Capture integrity failure: "+f.file);
   writeFileSync(join(images,f.file),data);
 }
+const variants=JSON.parse(readFileSync(join(root,"docs/phase-5/display-images.json"),"utf8"));
+for(const f of variants){
+  if(!/^[A-Za-z0-9-]+-display-1440\.webp$/.test(f.file)||!manifest.files.some(o=>o.file===f.original))throw Error("Invalid display variant");
+  const data=readFileSync(join(root,"docs/phase-5/display-images",f.file));
+  if(data.length!==f.bytes||createHash("sha256").update(data).digest("hex")!==f.sha256)throw Error("Display image integrity failure: "+f.file);
+  writeFileSync(join(images,f.file),data);
+}
 const fonts=join(root,"src/app/fonts");
 mkdirSync(fonts,{recursive:true});
 for(const [pkg,file,dest] of [

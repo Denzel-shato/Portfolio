@@ -19,7 +19,7 @@ export function MotionEnhancement(){
     const desktop=window.matchMedia("(min-width: 900px)");
     const resize=()=>{if(desktop.matches&&menu)menu.open=false;};
     menu?.addEventListener("click",closeOnLink);document.addEventListener("keydown",closeOnEscape);
-    document.addEventListener("pointerdown",outside);desktop.addEventListener("change",resize);
+    document.addEventListener("pointerdown",outside);desktop.addEventListener("change",resize);window.addEventListener("resize",resize);resize();
 
     const markCurrent=()=>{
       const path=window.location.pathname;
@@ -61,7 +61,7 @@ export function MotionEnhancement(){
     return ()=>{
       observer?.disconnect();media.removeEventListener("change",configure);document.documentElement.classList.remove("js");
       menu?.removeEventListener("click",closeOnLink);document.removeEventListener("keydown",closeOnEscape);document.removeEventListener("pointerdown",outside);
-      desktop.removeEventListener("change",resize);window.removeEventListener("hashchange",markCurrent);window.removeEventListener("pageshow",markCurrent);
+      desktop.removeEventListener("change",resize);window.removeEventListener("resize",resize);window.removeEventListener("hashchange",markCurrent);window.removeEventListener("pageshow",markCurrent);
       document.removeEventListener("click",inspect);
     };
   },[]);
