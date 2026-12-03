@@ -249,3 +249,90 @@ header summary{min-width:44px;justify-content:center}
 
 .service-detail .service-title{font-size:clamp(32px,3vw,52px);line-height:1.08;overflow-wrap:anywhere}
 .brief-help .meta a{overflow-wrap:anywhere;word-break:break-word}
+
+/* Phase 4 — interactions should clarify the content, never obstruct it. */
+:root{--motion-ease:cubic-bezier(.2,.7,.2,1);--motion-short:160ms;--motion-check-gap:90ms}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+header nav a{position:relative}
+header nav a[data-active=true]{color:var(--blue);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+header summary{gap:8px}
+header summary::after{content:"";display:block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+header details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+header details[open]>div{box-shadow:0 1px 0 var(--ink)}
+.trace-controls{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 32px;border-bottom:1px solid var(--rule)}
+.trace-count,.trace-stage span{font:400 12px/18px var(--font-pm),ui-monospace,monospace;color:var(--blue)}
+.trace-stage{display:flex;gap:12px;align-items:baseline}
+.trace-divider{margin-inline:5px}
+.replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--blue);cursor:pointer;font-size:14px;line-height:20px;min-height:44px;padding:0 8px}
+.replay:hover{text-decoration:underline;text-underline-offset:4px}
+.replay:disabled{cursor:default}
+.tabs button:hover:not([aria-selected=true]){color:var(--blue);background:var(--paper)}
+.tabs button[aria-selected=true]{background:var(--paper)}
+.trace-panel:focus-visible{outline-offset:-3px}
+.outcome .more{margin-top:8px}
+.figure-tools{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.inspect-capture{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:18px;min-height:44px;min-width:44px;text-underline-offset:4px;color:var(--blue)}
+.inspect-narrow{display:none}
+.phone-stage .inspect-capture{color:#fff}
+.phone-stage .figure-tools{align-items:flex-start}
+.phone-stage .inspect-capture:focus-visible{outline-color:#fff}
+.capture-modal-open{overflow:hidden}
+.capture-dialog{border:1px solid var(--ink);border-radius:2px;color:var(--ink);background:var(--paper);margin:auto;padding:0;width:min(1120px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);overflow:auto}
+.capture-dialog::backdrop{background:rgba(18,20,21,.8)}
+.capture-dialog-shell{display:flex;flex-direction:column;min-width:0;padding:24px;gap:16px}
+.capture-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.capture-dialog-heading h2{font-size:clamp(22px,3vw,32px);line-height:1.15;margin-top:6px}
+.capture-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--rule);padding-top:12px}
+.viewer-control{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;background:var(--white);color:var(--ink);border:1px solid var(--sec);border-radius:2px;font:500 14px/20px var(--font-sg),system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:normal}
+.viewer-control[aria-pressed=true]{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.capture-toolbar .label{font-family:var(--font-pm),ui-monospace,monospace;font-weight:400}
+.capture-scroll{overflow:auto;overscroll-behavior:contain;min-height:120px;max-height:calc(100dvh - 264px);background:#e7e8e5;border:1px solid var(--rule);display:block;text-align:center;touch-action:pan-x pan-y}
+.capture-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 266px);object-fit:contain;margin-inline:auto}
+.capture-scroll.actual{text-align:left}
+.capture-scroll.actual img{max-width:none;max-height:none;margin:0;width:auto;height:auto}
+.viewer-hint{font-weight:400}
+.draft-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.draft-tools button{cursor:pointer}
+.draft-output{user-select:text}
+@media(max-width:899px){
+ :root{--motion-check-gap:45ms}
+ .trace-controls{padding:8px 16px}
+ .trace-stage{gap:8px}
+ .figure-tools{align-items:flex-start}
+ .inspect-wide{display:none}
+ .inspect-narrow{display:inline-flex}
+ .capture-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+ .capture-dialog-shell{padding:12px;gap:12px}
+ .capture-dialog-heading{gap:8px}
+ .capture-dialog-heading h2{font-size:22px;line-height:27px}
+ .capture-toolbar{gap:8px}
+ .capture-toolbar .label{font-size:11px;order:3;flex-basis:100%}
+ .capture-scroll{max-height:calc(100dvh - 300px)}
+ .capture-scroll img{max-height:calc(100dvh - 302px)}
+ .viewer-control{padding:0 10px}
+ .viewer-hint{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.replay{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .js .play .checks li{animation:decision-check 260ms var(--motion-ease) both;animation-delay:calc(var(--i,0)*var(--motion-check-gap))}
+ .js .play .outcome{animation:decision-outcome 340ms var(--motion-ease) both;animation-delay:calc(var(--check-count,1)*var(--motion-check-gap) + 100ms)}
+ .js .play .outcome>div{animation:none}
+ .js .play .outcome:focus-within{animation:none}
+ .btn,.viewer-control,.tabs button,header nav a{transition:background-color var(--motion-short) ease,color var(--motion-short) ease,border-color var(--motion-short) ease}
+ .capture-dialog[open]{animation:dialog-arrive 180ms var(--motion-ease) both}
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:page-out 120ms ease both}
+ ::view-transition-new(root){animation:page-in 180ms ease both}
+ @media(max-width:899px){
+   .js .play .checks li{animation-name:decision-fade;animation-duration:200ms}
+   .js .play .outcome{animation-name:decision-fade;animation-duration:240ms}
+   .capture-dialog[open]{animation-name:decision-fade;animation-duration:140ms}
+   ::view-transition-old(root),::view-transition-new(root){animation-duration:120ms}
+ }
+}
+@keyframes decision-check{from{opacity:.65;transform:translateX(-5px)}to{opacity:1;transform:none}}
+@keyframes decision-outcome{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes decision-fade{from{opacity:.75}to{opacity:1}}
+@keyframes dialog-arrive{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0}}

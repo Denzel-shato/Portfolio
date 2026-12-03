@@ -40,7 +40,7 @@ export function ReplyTrace(){
     if(!plate.current||!("IntersectionObserver" in window))return;
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(e=>e.isIntersecting)){
-        if(!played.current&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        if(!played.current&&!plate.current?.contains(document.activeElement)&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
           played.current=true;setSequence(v=>v+1);
         }
         observer.disconnect();
