@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Full-stack software developer specializing in custom business software, client portals, dashboards, and real-time web applications. Available for freelance projects worldwide."
+      content="Independent software developer and automation consultant in Harare, working with founders, SaaS teams and agencies internationally."
     />
     <meta
       name="keywords"
@@ -15,12 +15,12 @@
     <meta name="theme-color" content="#0a0a0a" />
     <meta
       property="og:title"
-      content="Denzel Shato | Full-Stack Software Developer"
+      content="Denzel Shato | Software &amp; Automation Consultant"
     />
 
     <meta
       property="og:description"
-      content="Building custom business software, client portals, dashboards and real-time web applications."
+      content="Custom SaaS, workflow automation, product consulting and integrations."
     />
 
     <meta property="og:image" content="https://denzelshato.com/og-image.png" />
@@ -34,12 +34,12 @@
 
     <meta
       name="twitter:title"
-      content="Denzel Shato | Full-Stack Software Developer"
+      content="Denzel Shato | Software &amp; Automation Consultant"
     />
 
     <meta
       name="twitter:description"
-      content="Denzel Shato builds custom business software, SaaS platforms, client portals, dashboards, and real-time web applications for businesses worldwide."
+      content="Independent software developer and automation consultant for founders and agencies."
     />
 
     <meta name="twitter:image" content="https://denzelshato.com/og-image.png" />
@@ -47,7 +47,7 @@
     <meta name="robots" content="index, follow" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <title>Denzel Shato | Full-Stack Software Developer</title>
+    <title>Denzel Shato | Software &amp; Automation Consultant</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" type="image/png" href="portfolio-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,7 +71,7 @@
               elevated: "#111118",
               border: "#1a1a24",
               borderHover: "#2a2a38",
-              muted: "#5c5c6e",
+              muted: "#8a8a9a",
               dim: "#8a8a9a",
               text: "#e8e8ed",
               accent: "#c9a84c",
@@ -205,62 +205,19 @@
       }
       .chip-soon:hover {
         border-color: #2a2a38;
-        color: dim;
+        color: #8a8a9a;
         transform: translateY(-1px);
       }
 
-      /* Demo credentials card */
-      .cred-row {
-        transition: border-color 0.2s ease;
-      }
-      .cred-row:hover {
-        border-color: #2a2a38;
-      }
-      .copy-btn {
-        transition: border-color 0.2s ease, color 0.2s ease,
-          background-color 0.2s ease;
-      }
-      .copy-btn:hover {
-        border-color: #5c5c6e;
-        color: #e8e8ed;
-      }
-      .copy-btn:active {
-        transform: scale(0.96);
-      }
-      .copy-btn-primary {
-        transition: background-color 0.2s ease, color 0.2s ease,
-          transform 0.2s ease;
-      }
-      .copy-btn-primary:hover {
-        background: #e8e8ed;
-        color: #050507;
-      }
-      .copy-btn-primary:active {
-        transform: scale(0.98);
-      }
-
-      /* Project meta grid + status pill (DocForge / InkForge) */
-      .status-pill {
-        transition: border-color 0.2s ease;
-      }
-
-      /* Toast */
-      #toast {
-        position: fixed;
-        left: 50%;
-        bottom: 28px;
-        transform: translate(-50%, 12px);
-        opacity: 0;
-        pointer-events: none;
-        z-index: 100;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-      #toast.show {
-        opacity: 1;
-        transform: translate(-50%, 0);
+      html { scroll-padding-top: 72px; }
+      .reveal { opacity: 1; transform: none; }
+      #mobile-menu[hidden], #menu-toggle[hidden] { display: none !important; }
+      a:focus-visible, button:focus-visible { outline: 2px solid #c9a84c; outline-offset: 4px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto !important; }
+        *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
       }
     </style>
-    <base target="_blank" />
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -277,6 +234,7 @@
     </script>
   </head>
   <body class="bg-void text-text antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-void focus:p-3">Skip to content</a>
     <!-- Nav -->
     <nav
       class="fixed top-0 left-0 right-0 z-50 bg-void/90 border-b border-border backdrop-blur-sm"
@@ -284,7 +242,7 @@
       <div
         class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between"
       >
-        <a href="#" class="font-mono font-semibold text-sm tracking-tight"
+        <a href="#top" class="font-mono font-semibold text-sm tracking-tight"
           >DS<span class="text-accent">.</span></a
         >
         <div
@@ -293,11 +251,11 @@
           <a href="#work" class="hover:text-text transition-colors link-line"
             >Work</a
           >
-          <a href="#pricing" class="hover:text-text transition-colors link-line"
-            >Pricing</a
+          <a href="#services" class="hover:text-text transition-colors link-line"
+            >Services</a
           >
-          <a href="#about" class="hover:text-text transition-colors link-line"
-            >About</a
+          <a href="#process" class="hover:text-text transition-colors link-line"
+            >Process</a
           >
           <a href="#contact" class="hover:text-text transition-colors link-line"
             >Contact</a
@@ -309,11 +267,19 @@
         >
           Start a Project
         </a>
+        <button id="menu-toggle" hidden type="button" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden min-h-[44px] min-w-[44px] px-3 text-sm font-medium">Menu</button>
+      </div>
+      <div id="mobile-menu" class="md:hidden border-t border-border bg-void px-6 py-3">
+        <a class="block py-3" href="#work">Work</a>
+        <a class="block py-3" href="#services">Services</a>
+        <a class="block py-3" href="#process">Process</a>
+        <a class="block py-3" href="#contact">Contact / Start a project</a>
       </div>
     </nav>
 
+    <main id="main">
     <!-- Hero -->
-    <section id="about" class="pt-32 pb-24 md:pt-44 md:pb-32">
+    <section id="top" class="pt-32 pb-24 md:pt-44 md:pb-32">
       <div class="max-w-5xl mx-auto px-6">
         <div class="max-w-3xl">
           <p
@@ -324,7 +290,7 @@
           <h1
             class="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 reveal delay-1"
           >
-            I build the software that runs your business behind the scenes<span
+            Software and automation for founders and growing teams<span
               class="text-accent"
               >.</span
             >
@@ -332,10 +298,7 @@
           <p
             class="text-base md:text-lg text-dim leading-relaxed mb-10 max-w-xl reveal delay-2"
           >
-            Client dashboards, booking systems, live chat, internal tools — the
-            kind of software that saves you hours a week or lets you charge more
-            for a better client experience. Built solo, shipped fast, and made
-            to actually get used.
+            I am an independent software developer and automation consultant based in Harare, building SaaS products, dashboards, integrations and workflow automations for founders and agencies.
           </p>
           <div class="flex flex-wrap gap-3 reveal delay-3">
             <a
@@ -345,10 +308,10 @@
               See What I've Built
             </a>
             <a
-              href="#pricing"
+              href="#services"
               class="inline-flex items-center px-6 py-3 border border-border text-dim text-sm font-medium rounded-md btn-ghost"
             >
-              View Pricing
+              Explore Services
             </a>
           </div>
         </div>
@@ -376,7 +339,7 @@
             </h2>
           </div>
           <p class="text-dim text-sm mt-4 md:mt-0 max-w-xs md:text-right">
-            Real products, built solo, live right now.
+            Selected self-initiated software projects.
           </p>
         </div>
 
@@ -396,11 +359,10 @@
               Taskly
             </h3>
             <p class="text-dim text-base leading-relaxed mb-8 max-w-2xl">
-              A complete client and project management platform for freelancers
+              A client and project management platform for freelancers
               and small teams. It replaces the usual
               spreadsheet-plus-invoicing-app-plus-email juggling act with one
-              system: clients, projects, invoices, and activity, all kept in
-              sync in real time.
+              system for clients, projects, invoices, and activity.
             </p>
 
             <div class="mb-8">
@@ -414,19 +376,13 @@
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  Real-time client dashboard with role-based access control
+                  Client dashboard with role-based access
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  Automatic invoice creation, exported straight to PDF
-                </li>
-                <li class="flex items-start gap-3 text-sm text-dim">
-                  <span
-                    class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                  ></span>
-                  In-app notifications for client activity and project updates
+                  Invoice creation and management
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
@@ -455,32 +411,10 @@
             <div
               class="flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-border"
             >
-              <div class="flex items-center gap-8">
-                <div>
-                  <p
-                    class="text-[10px] text-muted uppercase tracking-[0.1em] mb-1"
-                  >
-                    Investment
-                  </p>
-                  <p class="font-mono text-sm font-semibold text-text">
-                    $2,500 – $5,500
-                  </p>
-                </div>
-                <div>
-                  <p
-                    class="text-[10px] text-muted uppercase tracking-[0.1em] mb-1"
-                  >
-                    Build time
-                  </p>
-                  <p class="font-mono text-sm font-semibold text-text">
-                    4–6 weeks
-                  </p>
-                </div>
-              </div>
               <a
                 href="https://tasklyproject.vercel.app/"
                 class="inline-flex items-center gap-2 text-sm font-medium text-text proj-link"
-              >
+               target="_blank" rel="noopener noreferrer">
                 View Live Site
                 <svg
                   class="w-4 h-4"
@@ -516,123 +450,10 @@
               ChatFlow
             </h3>
             <p class="text-dim text-base leading-relaxed mb-8 max-w-2xl">
-              A full WhatsApp-style communication system, built to run inside a
-              product — so users can message and video call each other without
-              ever leaving the platform for a third-party app.
+              An in-app messaging and calling system with Firebase and Agora.
             </p>
 
-            <!-- Demo Credentials -->
-            <div
-              class="bg-elevated border border-border rounded-lg p-6 mb-8 card"
-            >
-              <div
-                class="flex flex-wrap items-center justify-between gap-3 mb-5"
-              >
-                <p
-                  class="text-[11px] font-semibold text-muted uppercase tracking-[0.15em]"
-                >
-                  Demo Credentials
-                </p>
-                <button
-                  type="button"
-                  onclick="copyAllCreds(this)"
-                  class="copy-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 bg-text text-void text-[12px] font-semibold rounded-md"
-                >
-                  <svg
-                    class="w-3.5 h-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                    ></path>
-                  </svg>
-                  Copy All
-                </button>
-              </div>
-
-              <div class="space-y-2.5">
-                <div
-                  class="cred-row flex items-center justify-between gap-4 bg-surface border border-border rounded-md px-4 py-3"
-                >
-                  <div class="min-w-0">
-                    <p
-                      class="text-[10px] text-muted uppercase tracking-[0.1em] mb-1"
-                    >
-                      Email
-                    </p>
-                    <p
-                      id="cred-email"
-                      class="font-mono text-sm text-text truncate"
-                    >
-                      guest@chatflow.com
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onclick="copyCred('cred-email', this)"
-                    aria-label="Copy email"
-                    class="copy-btn shrink-0 inline-flex items-center justify-center w-8 h-8 border border-border rounded-md text-dim"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                      ></path>
-                    </svg>
-                  </button>
-                </div>
-
-                <div
-                  class="cred-row flex items-center justify-between gap-4 bg-surface border border-border rounded-md px-4 py-3"
-                >
-                  <div class="min-w-0">
-                    <p
-                      class="text-[10px] text-muted uppercase tracking-[0.1em] mb-1"
-                    >
-                      Password
-                    </p>
-                    <p
-                      id="cred-password"
-                      class="font-mono text-sm text-text truncate"
-                    >
-                      ChatFlow2026
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onclick="copyCred('cred-password', this)"
-                    aria-label="Copy password"
-                    class="copy-btn shrink-0 inline-flex items-center justify-center w-8 h-8 border border-border rounded-md text-dim"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                      ></path>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
+            <p class="text-sm text-dim mb-8">Test accounts are available on request.</p>
 
             <div class="mb-8">
               <p
@@ -645,31 +466,31 @@
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  Real-time one-on-one messaging with instant delivery
+                  Real-time one-on-one messaging
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  HD video and voice calling, no third-party tool required
+                  Video and voice calling using Agora
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  Push notifications so nothing gets missed
+                  Push notification support
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  Presence and typing indicators
+                  Typing indicators
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
                     class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
                   ></span>
-                  Read receipts and delivery status on every message
+                  Message read receipts
                 </li>
                 <li class="flex items-start gap-3 text-sm text-dim">
                   <span
@@ -683,32 +504,10 @@
             <div
               class="flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-border"
             >
-              <div class="flex items-center gap-8">
-                <div>
-                  <p
-                    class="text-[10px] text-muted uppercase tracking-[0.1em] mb-1"
-                  >
-                    Investment
-                  </p>
-                  <p class="font-mono text-sm font-semibold text-text">
-                    $1,500 – $3,000+
-                  </p>
-                </div>
-                <div>
-                  <p
-                    class="text-[10px] text-muted uppercase tracking-[0.1em] mb-1"
-                  >
-                    Build time
-                  </p>
-                  <p class="font-mono text-sm font-semibold text-text">
-                    4–8 weeks
-                  </p>
-                </div>
-              </div>
               <a
                 href="https://chat-flow-41057.web.app/"
                 class="inline-flex items-center gap-2 text-sm font-medium text-text proj-link"
-              >
+               target="_blank" rel="noopener noreferrer">
                 View Live Site
                 <svg
                   class="w-4 h-4"
@@ -732,359 +531,23 @@
 
     <div class="max-w-5xl mx-auto px-6"><div class="h-px bg-border"></div></div>
 
-    <!-- Pricing -->
-    <section id="pricing" class="py-20 md:py-28">
+    <!-- Services -->
+    <section id="services" class="py-20 md:py-28">
       <div class="max-w-5xl mx-auto px-6">
-        <div class="mb-16 reveal">
-          <p
-            class="text-[11px] font-semibold text-muted uppercase tracking-[0.2em] mb-3"
-          >
-            Pricing
-          </p>
-          <h2
-            class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-4"
-          >
-            Typical Project Investment
-          </h2>
-          <p class="text-dim text-base max-w-xl">
-            Fixed-price packages so you know what to expect before we start.
-            Timelines assume clear requirements and prompt feedback.
-          </p>
+        <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-8">Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div><h3 class="font-display text-lg font-semibold mb-2">Custom software &amp; SaaS</h3><p class="text-dim">Dashboards, client portals and scoped web applications.</p></div>
+          <div><h3 class="font-display text-lg font-semibold mb-2">AI &amp; workflow automation</h3><p class="text-dim">Automated workflows, human review and failure handling.</p></div>
+          <div><h3 class="font-display text-lg font-semibold mb-2">Product &amp; UX consulting</h3><p class="text-dim">Product reviews and prioritized recommendations.</p></div>
+          <div><h3 class="font-display text-lg font-semibold mb-2">API &amp; systems integration</h3><p class="text-dim">Connecting services and business tools.</p></div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-          <div
-            class="bg-surface border border-border rounded-lg p-7 card reveal"
-          >
-            <h3 class="font-display text-lg font-bold mb-2">Landing Page</h3>
-            <p
-              class="font-mono text-[11px] font-medium text-muted uppercase tracking-[0.1em] mb-5"
-            >
-              3–7 days
-            </p>
-            <p class="text-dim text-sm leading-relaxed mb-5">
-              A responsive site built to convert visitors, not just look nice.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Single or multi-section responsive design
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Contact form or WhatsApp/email CTA
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Basic on-page SEO
-              </li>
-            </ul>
-            <div
-              class="flex items-baseline gap-1 pt-4 border-t border-border font-mono"
-            >
-              <span class="font-display text-2xl font-bold">$300</span>
-              <span class="text-sm text-muted">– $700</span>
-            </div>
-          </div>
-
-          <div
-            class="bg-surface border border-border rounded-lg p-7 card reveal delay-1"
-          >
-            <h3 class="font-display text-lg font-bold mb-2">
-              Business Website
-            </h3>
-            <p
-              class="font-mono text-[11px] font-medium text-muted uppercase tracking-[0.1em] mb-5"
-            >
-              1–2 weeks
-            </p>
-            <p class="text-dim text-sm leading-relaxed mb-5">
-              4–8 pages, clean structure, and the SEO fundamentals covered.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Up to 8 pages with custom sections
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Scroll animations and polish
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                SEO structure and mobile optimization
-              </li>
-            </ul>
-            <div
-              class="flex items-baseline gap-1 pt-4 border-t border-border font-mono"
-            >
-              <span class="font-display text-2xl font-bold">$800</span>
-              <span class="text-sm text-muted">– $2,000</span>
-            </div>
-          </div>
-
-          <div
-            class="bg-surface border border-border rounded-lg p-7 card reveal delay-2"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-display text-lg font-bold">
-                Custom Business Software
-              </h3>
-              <span class="text-[10px] font-semibold text-muted"
-                >Most requested</span
-              >
-            </div>
-            <p
-              class="font-mono text-[11px] font-medium text-muted uppercase tracking-[0.1em] mb-5"
-            >
-              4–6 weeks
-            </p>
-            <p class="text-dim text-sm leading-relaxed mb-5">
-              Custom dashboards, client portals, internal tools, booking
-              systems, CRM platforms, and workflow automation software built
-              specifically around your business.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                User accounts and role-based access
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Real-time database and live updates
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Custom dashboard built around your workflow
-              </li>
-            </ul>
-            <div class="pt-4 border-t border-border font-mono">
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-[11px] text-muted font-sans"
-                  >Starting at</span
-                >
-                <span class="font-display text-2xl font-bold">$1,500</span>
-              </div>
-              <div class="mt-2.5 space-y-1">
-                <p class="text-[11px] text-muted">
-                  Small projects: $1,500 – $2,500
-                </p>
-                <p class="text-[11px] text-muted">
-                  Most projects: $2,500 – $4,000
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div
-            class="bg-surface border border-border rounded-lg p-7 card reveal"
-          >
-            <h3 class="font-display text-lg font-bold mb-2">
-              Real-Time Communication Systems
-            </h3>
-            <p
-              class="font-mono text-[11px] font-medium text-muted uppercase tracking-[0.1em] mb-5"
-            >
-              4–8 weeks
-            </p>
-            <p class="text-dim text-sm leading-relaxed mb-5">
-              Messaging platforms, customer chat, live collaboration,
-              voice/video calling, and other real-time applications that require
-              instant updates across users.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Real-time messaging and/or video/voice calling
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Presence, notifications, and delivery status
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Built to handle real concurrent usage, not a demo
-              </li>
-            </ul>
-            <div class="pt-4 border-t border-border font-mono">
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-[11px] text-muted font-sans"
-                  >Starting at</span
-                >
-                <span class="font-display text-2xl font-bold">$2,000</span>
-              </div>
-              <p class="mt-2.5 text-[11px] text-muted">
-                Typical range: $2,000 – $5,000
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="bg-surface border border-border rounded-lg p-7 card reveal delay-1"
-          >
-            <h3 class="font-display text-lg font-bold mb-2">MVP Development</h3>
-            <p
-              class="font-mono text-[11px] font-medium text-muted uppercase tracking-[0.1em] mb-5"
-            >
-              3–6 weeks
-            </p>
-            <p class="text-dim text-sm leading-relaxed mb-5">
-              Have an idea for a startup or SaaS? I'll build a production-ready
-              MVP that lets you validate your idea with real users instead of
-              spending months planning.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Authentication and user accounts
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Responsive UI
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Database setup
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Admin dashboard if required
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Deployment and analytics integration
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Scalable architecture
-              </li>
-            </ul>
-            <div class="pt-4 border-t border-border font-mono">
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-[11px] text-muted font-sans"
-                  >Starting at</span
-                >
-                <span class="font-display text-2xl font-bold">$2,000</span>
-              </div>
-              <p class="mt-2.5 text-[11px] text-muted">
-                Typical range: $2,000 – $5,000
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="bg-surface border border-border rounded-lg p-7 card reveal delay-2"
-          >
-            <h3 class="font-display text-lg font-bold mb-2">
-              Maintenance & Improvements
-            </h3>
-            <p
-              class="font-mono text-[11px] font-medium text-muted uppercase tracking-[0.1em] mb-5"
-            >
-              Monthly plan
-            </p>
-            <p class="text-dim text-sm leading-relaxed mb-5">
-              Monthly maintenance plans available for apps already live.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Bug fixes and small feature additions
-              </li>
-              <li class="flex items-start gap-2.5 text-[13px] text-dim">
-                <span
-                  class="mt-1.5 w-1 h-1 bg-muted rounded-full shrink-0"
-                ></span>
-                Priority response for urgent issues
-              </li>
-            </ul>
-            <div class="pt-4 border-t border-border font-mono">
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-[11px] text-muted font-sans"
-                  >Starting at</span
-                >
-                <span class="font-display text-2xl font-bold">$300</span>
-                <span class="text-sm text-muted">/mo</span>
-              </div>
-              <div class="mt-2.5 space-y-1">
-                <p class="text-[11px] text-muted">
-                  Small businesses: $300 – $600/month
-                </p>
-                <p class="text-[11px] text-muted">
-                  Larger applications: Custom quote
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-12 flex items-start gap-3 reveal">
-          <svg
-            class="w-4 h-4 text-muted mt-0.5 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path>
-          </svg>
-          <p class="text-sm text-dim">
-            Every project starts with a
-            <span class="text-text font-medium">free discovery call</span> to
-            scope requirements before a fixed price is confirmed.
-          </p>
-        </div>
+        <a href="#contact" class="inline-block mt-8 text-accent link-line">Discuss your project</a>
       </div>
     </section>
-
     <div class="max-w-5xl mx-auto px-6"><div class="h-px bg-border"></div></div>
 
     <!-- Process -->
-    <section class="py-20 md:py-28">
+    <section id="process" class="py-20 md:py-28">
       <div class="max-w-5xl mx-auto px-6">
         <div class="mb-16 reveal">
           <p
@@ -1120,10 +583,10 @@
             <span class="font-mono text-sm text-accent shrink-0 pt-1">02</span>
             <div>
               <h3 class="font-display text-base font-bold mb-2">
-                Fixed proposal
+                Project proposal
               </h3>
               <p class="text-dim text-sm leading-relaxed">
-                A clear scope, timeline, and fixed price before any work starts
+                A clear scope, timeline, and quote before any work starts
                 — no surprises later.
               </p>
             </div>
@@ -1194,11 +657,11 @@
             </h2>
             <p class="text-dim text-base leading-relaxed mb-10 max-w-md">
               Tell me what you're trying to build and what it should do for your
-              business. I read every message and respond within 24 hours.
+              business. I read every project enquiry.
             </p>
             <div class="flex flex-col sm:flex-row gap-3 mb-6">
               <a
-                href="mailto:shatongonidzzashe8@gmail.com"
+                href="mailto:shatongonidzashe8@gmail.com"
                 class="inline-flex items-center justify-center px-6 py-3 bg-text text-void text-sm font-semibold rounded-md btn-primary"
               >
                 Send an Email
@@ -1206,7 +669,7 @@
               <a
                 href="https://wa.me/263788687437"
                 class="inline-flex items-center justify-center px-6 py-3 border border-border text-dim text-sm font-medium rounded-md btn-ghost"
-              >
+               target="_blank" rel="noopener noreferrer">
                 Message on WhatsApp
               </a>
             </div>
@@ -1219,7 +682,7 @@
               <a
                 href="https://github.com/Denzel-shato"
                 class="text-muted hover:text-text transition-colors link-line"
-                >GitHub</a
+                 target="_blank" rel="noopener noreferrer">GitHub</a
               >
             </div>
           </div>
@@ -1235,13 +698,13 @@
                 class="flex items-center justify-between py-3 border-b border-border"
               >
                 <span class="text-sm text-muted">Location</span>
-                <span class="text-sm font-semibold text-text">Remote</span>
+                <span class="text-sm font-semibold text-text">Harare, Zimbabwe</span>
               </div>
               <div
                 class="flex items-center justify-between py-3 border-b border-border"
               >
-                <span class="text-sm text-muted">Response Time</span>
-                <span class="text-sm font-semibold text-text">Within 24h</span>
+                <span class="text-sm text-muted">Contact</span>
+                <span class="text-sm font-semibold text-text">By email</span>
               </div>
               <div class="flex items-center justify-between py-3">
                 <span class="text-sm text-muted">Availability</span>
@@ -1249,7 +712,7 @@
                   class="inline-flex items-center gap-2 text-sm font-semibold text-text"
                 >
                   <span class="w-1.5 h-1.5 rounded-full bg-text"></span>
-                  Open to work
+                  Project enquiries
                 </span>
               </div>
             </div>
@@ -1258,6 +721,7 @@
       </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer class="py-10 border-t border-border">
       <div
@@ -1273,12 +737,12 @@
           <a
             href="https://github.com/Denzel-shato"
             class="hover:text-text transition-colors"
-            >GitHub</a
+             target="_blank" rel="noopener noreferrer">GitHub</a
           >
           <a
             href="https://wa.me/263788687437"
             class="hover:text-text transition-colors"
-            >WhatsApp</a
+             target="_blank" rel="noopener noreferrer">WhatsApp</a
           >
           <a
             href="mailto:shatongonidzashe8@gmail.com"
@@ -1290,84 +754,27 @@
       </div>
     </footer>
 
-    <!-- Toast -->
-    <div
-      id="toast"
-      class="bg-text text-void text-[13px] font-semibold px-4 py-2.5 rounded-md font-mono"
-    >
-      Credentials copied.
-    </div>
-
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("visible");
-          });
-        },
-        { threshold: 0.1 }
-      );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
-
-      let toastTimer = null;
-      function showToast(message) {
-        const toast = document.getElementById("toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("mobile-menu");
+      const desktop = window.matchMedia("(min-width: 768px)");
+      function setMenu(open, restoreFocus = false) {
+        menu.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (restoreFocus) toggle.focus();
       }
-
-      async function writeClipboard(text) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (err) {
-          // Fallback for older/unsupported browsers
-          const tmp = document.createElement("textarea");
-          tmp.value = text;
-          tmp.style.position = "fixed";
-          tmp.style.opacity = "0";
-          document.body.appendChild(tmp);
-          tmp.focus();
-          tmp.select();
-          let ok = false;
-          try {
-            ok = document.execCommand("copy");
-          } catch (e) {
-            ok = false;
-          }
-          document.body.removeChild(tmp);
-          return ok;
-        }
-      }
-
-      async function copyCred(elId, btn) {
-        const value = document.getElementById(elId).textContent.trim();
-        const ok = await writeClipboard(value);
-        if (ok) {
-          showToast("Credentials copied.");
-          if (btn) {
-            btn.classList.add("text-accent", "border-accent");
-            setTimeout(
-              () => btn.classList.remove("text-accent", "border-accent"),
-              900
-            );
-          }
-        }
-      }
-
-      async function copyAllCreds(btn) {
-        const email = document.getElementById("cred-email").textContent.trim();
-        const password = document
-          .getElementById("cred-password")
-          .textContent.trim();
-        const combined = `Email: ${email}\nPassword: ${password}`;
-        const ok = await writeClipboard(combined);
-        if (ok) showToast("Credentials copied.");
-      }
+      toggle.hidden = false;
+      setMenu(false);
+      toggle.addEventListener("click", () => setMenu(menu.hidden));
+      menu.addEventListener("click", event => {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !menu.hidden) setMenu(false, true);
+      });
+      function onResize(event) { if (event.matches) setMenu(false); }
+      if (desktop.addEventListener) desktop.addEventListener("change", onResize);
+      else desktop.addListener(onResize);
     </script>
   </body>
 </html>
