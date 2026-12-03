@@ -1,0 +1,1 @@
+export default function NotFound(){return <section><div className="wrap g open"><p className="label side">404</p><div className="main stack"><h1>Page not found.</h1><p className="lead">The page may have moved or no longer exists.</p><a className="btn" href="/">Return home</a></div></div></section>}
