@@ -1,0 +1,1277 @@
+{
+  "complete": true,
+  "sourceCommit": "4df36343b552f10d9c2cd5ff98cbd142a61188ce",
+  "checkedAt": "2026-12-03T22:35:10.995Z",
+  "viewportChecks": [
+    {
+      "route": "/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "TK-01-project-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "TK-00-agency-overview-mobile.webp",
+        "CF-01-conversation-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-mobile.webp",
+        "SD-01-blocked-reply-mobile-detail.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "SD-03-knowledge-mobile-detail.webp",
+        "SD-04-delivery-unknown-mobile-detail.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-mobile.webp",
+        "TK-03-client-portal-mobile.webp",
+        "TK-01-project-mobile.webp",
+        "TK-02-invoice-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 320,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "TK-01-project-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "TK-00-agency-overview-mobile.webp",
+        "CF-01-conversation-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-mobile.webp",
+        "SD-01-blocked-reply-mobile-detail.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "SD-03-knowledge-mobile-detail.webp",
+        "SD-04-delivery-unknown-mobile-detail.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-mobile.webp",
+        "TK-03-client-portal-mobile.webp",
+        "TK-01-project-mobile.webp",
+        "TK-02-invoice-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 390,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "TK-01-project-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "TK-00-agency-overview-mobile.webp",
+        "CF-01-conversation-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-mobile.webp",
+        "SD-01-blocked-reply-mobile-detail.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "SD-03-knowledge-mobile-detail.webp",
+        "SD-04-delivery-unknown-mobile-detail.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-mobile.webp",
+        "TK-03-client-portal-mobile.webp",
+        "TK-01-project-mobile.webp",
+        "TK-02-invoice-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 600,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "TK-01-project-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "TK-00-agency-overview-mobile.webp",
+        "CF-01-conversation-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-mobile.webp",
+        "SD-01-blocked-reply-mobile-detail.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "SD-03-knowledge-mobile-detail.webp",
+        "SD-04-delivery-unknown-mobile-detail.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-mobile.webp",
+        "TK-03-client-portal-mobile.webp",
+        "TK-01-project-mobile.webp",
+        "TK-02-invoice-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 768,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "TK-01-project-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-mobile.webp",
+        "TK-00-agency-overview-mobile.webp",
+        "CF-01-conversation-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-mobile.webp",
+        "SD-01-blocked-reply-mobile-detail.webp",
+        "SD-01-escalation-reason-mobile-crop.webp",
+        "SD-03-knowledge-mobile-detail.webp",
+        "SD-04-delivery-unknown-mobile-detail.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-mobile.webp",
+        "TK-03-client-portal-mobile.webp",
+        "TK-01-project-mobile.webp",
+        "TK-02-invoice-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-mobile.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 899,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "TK-01-project-desktop.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "TK-00-agency-overview-desktop.webp",
+        "CF-01-conversation-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-desktop.webp",
+        "SD-01-blocked-reply-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "SD-03-knowledge-desktop.webp",
+        "SD-04-delivery-unknown-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-desktop.webp",
+        "TK-03-client-portal-desktop.webp",
+        "TK-01-project-desktop.webp",
+        "TK-02-invoice-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-desktop.webp",
+        "CF-01-conversation-desktop.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 900,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "TK-01-project-desktop.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "TK-00-agency-overview-desktop.webp",
+        "CF-01-conversation-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-desktop.webp",
+        "SD-01-blocked-reply-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "SD-03-knowledge-desktop.webp",
+        "SD-04-delivery-unknown-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-desktop.webp",
+        "TK-03-client-portal-desktop.webp",
+        "TK-01-project-desktop.webp",
+        "TK-02-invoice-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-desktop.webp",
+        "CF-01-conversation-desktop.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 1024,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "TK-01-project-desktop.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "TK-00-agency-overview-desktop.webp",
+        "CF-01-conversation-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-desktop.webp",
+        "SD-01-blocked-reply-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "SD-03-knowledge-desktop.webp",
+        "SD-04-delivery-unknown-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-desktop.webp",
+        "TK-03-client-portal-desktop.webp",
+        "TK-01-project-desktop.webp",
+        "TK-02-invoice-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-desktop.webp",
+        "CF-01-conversation-desktop.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 1280,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "TK-01-project-desktop.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "TK-00-agency-overview-desktop.webp",
+        "CF-01-conversation-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-desktop.webp",
+        "SD-01-blocked-reply-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "SD-03-knowledge-desktop.webp",
+        "SD-04-delivery-unknown-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-desktop.webp",
+        "TK-03-client-portal-desktop.webp",
+        "TK-01-project-desktop.webp",
+        "TK-02-invoice-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-desktop.webp",
+        "CF-01-conversation-desktop.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 1440,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "TK-01-project-desktop.webp",
+        "CF-01-conversation-mobile.webp",
+        "CF-02-incoming-call-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [
+        "SD-00-overview-desktop.webp",
+        "TK-00-agency-overview-desktop.webp",
+        "CF-01-conversation-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [
+        "SD-02-escalations-desktop.webp",
+        "SD-01-blocked-reply-desktop.webp",
+        "SD-01-escalation-reason-desktop-crop.webp",
+        "SD-03-knowledge-desktop.webp",
+        "SD-04-delivery-unknown-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [
+        "TK-00-agency-overview-desktop.webp",
+        "TK-03-client-portal-desktop.webp",
+        "TK-01-project-desktop.webp",
+        "TK-02-invoice-desktop.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [
+        "CF-01-conversation-desktop.webp",
+        "CF-01-conversation-desktop.webp",
+        "CF-02-incoming-call-mobile.webp",
+        "CF-03-call-history-mobile.webp"
+      ],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/services/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/about/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/contact/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    },
+    {
+      "route": "/privacy/",
+      "width": 1920,
+      "noOverflow": true,
+      "images": [],
+      "tapTargets": "44x44px",
+      "reducedMotion": true
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/work/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/services/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/about/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/contact/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/privacy/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/work/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/services/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/privacy/",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "interactions": [
+    "Three scenarios, arrow-key navigation, mobile menu close and real case study navigation passed.",
+    "All three trace scenarios and five product figures remain available without JS.",
+    "Motion finishes visible at 390px.",
+    "Motion finishes visible at 1440px.",
+    "All 21 distinct internal links and cross-page fragments resolve.",
+    "Enquiry validation, local draft composition, stale-draft invalidation and no-JS email fallback passed; no email was sent.",
+    "Static 404 and preview indexing guards verified."
+  ],
+  "initialBudgets": [
+    {
+      "route": "/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 370748,
+      "compressedJavaScriptBytes": 139910,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 490306,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 406975,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 586455,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 371329,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/services/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 318997,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/about/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 317936,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/contact/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 319463,
+      "compressedJavaScriptBytes": 139281,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/privacy/",
+      "width": 390,
+      "estimatedInitialTransferBytes": 317900,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 525868,
+      "compressedJavaScriptBytes": 139910,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 933216,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": false,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 633061,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/taskly/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 974109,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": false,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/work/chatflow/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 409913,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/services/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 318997,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 317936,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 319463,
+      "compressedJavaScriptBytes": 139281,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    },
+    {
+      "route": "/privacy/",
+      "width": 1440,
+      "estimatedInitialTransferBytes": 317900,
+      "compressedJavaScriptBytes": 137412,
+      "transferTargetMet": true,
+      "jsTargetMet": false,
+      "observedCLS": 0
+    }
+  ],
+  "limitations": [
+    "Chromium on CI only. No physical-device, production network, mailbox, booking or live-service tests.",
+    "Transfer sizes are estimated from the local export with gzip compression, not measured on a deployed host.",
+    "Performance targets remain provisional until Phase 5."
+  ],
+  "previewFiles": [
+    "homepage-390.png",
+    "work-390.png",
+    "support-case-390.png",
+    "taskly-case-390.png",
+    "chatflow-case-390.png",
+    "services-390.png",
+    "about-390.png",
+    "contact-390.png",
+    "privacy-390.png",
+    "homepage-1440.png",
+    "work-1440.png",
+    "support-case-1440.png",
+    "taskly-case-1440.png",
+    "chatflow-case-1440.png",
+    "services-1440.png",
+    "about-1440.png",
+    "contact-1440.png",
+    "privacy-1440.png"
+  ]
+}
