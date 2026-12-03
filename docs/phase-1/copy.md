@@ -32,10 +32,10 @@ Status: final draft for Dee's approval. American English. Items that depend on a
 ### 3. AI Support Desk
 - Label: 01 · Self-initiated project
 - H2: AI Support Desk
-- Standfirst: Faster handling for answerable requests, with people in charge of the rest.
+- Standfirst: Automation for answerable requests, with people in charge of the rest.
 - Body: A support pipeline and operator dashboard that sorts incoming requests, matches them to your team's own articles, and prepares the next action. Automation gets a narrow, checkable job. Urgent and uncertain cases go to a person.
 - Point 1 — Your words, not improvised ones. Automatic replies are built from staff-written sentences.
-- Point 2 — Nothing quietly dropped by a model failure. An accepted request is saved for manual handling.
+- Point 2 — A model failure keeps the request. It is saved for manual handling.
 - Point 3 — A clear queue for judgment calls. Reviewers see why a ticket was held.
 - Status: Self-initiated build, not yet verified in live operation.
 - Action: Read the case study
