@@ -30,14 +30,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Reuse the first verified-build lockfile
+      - name: Install with patched Playwright and a reproducible lockfile
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ ! -f package-lock.json ]; then
-            gh run download 47210923341 --repo Denzel-shato/Portfolio --name phase2-foundation-review --dir "$RUNNER_TEMP/phase2-lock"
+            gh run download 47211247173 --repo Denzel-shato/Portfolio --name phase2-foundation-review --dir "$RUNNER_TEMP/phase2-lock"
             cp "$RUNNER_TEMP/phase2-lock/package-lock.json" package-lock.json
+            npm install --package-lock-only --ignore-scripts --no-audit
           fi
           npm ci
       - name: Type check and static production build
@@ -48,9 +49,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Verify responsive static export, accessibility and interaction
         run: npm run verify
-      - name: Audit production dependencies
+      - name: Audit all resolved dependencies
         run: |
-          npm audit --omit=dev --audit-level=high --json > test-results/phase-2/dependency-audit.json
+          mkdir -p test-results/phase-2
+          npm audit --audit-level=high --json > test-results/phase-2/dependency-audit.json
       - name: Commit resolved lockfile and verification evidence
         run: |
           set -euo pipefail
