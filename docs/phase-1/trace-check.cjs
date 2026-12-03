@@ -1,0 +1,12 @@
+const fs=require('fs');const R=require('path').resolve(process.argv[2]||'../ai-support-desk','n8n/code')+'/';
+const art={id:'kb_export',title:'CSV export stays on Preparing',content:'Refresh the reports page and start the export again.\nChoose a date range of 31 days or less before exporting.\nIf the export still shows Preparing after ten minutes, contact support.'};
+const art2={id:'kb_reset',title:'Password reset email has not arrived',content:'Check your spam or junk folder for the reset message.\nWait five minutes before requesting another reset email.\nMake sure you entered the address you used to create the account.'};
+const kb={articleCount:2,kbUnavailable:false,articles:[art,art2]};
+function run(file,nodes,input){const $=n=>({first:()=>({json:nodes[n]})});return new Function('$','$input','$execution',fs.readFileSync(R+file,'utf8'))($,{first:()=>({json:input})},{id:'1'})[0].json}
+const m=o=>({content:{parts:[{text:JSON.stringify(o)}]}});
+function sc(name,msg,cls,ev){const n={'Validate submission':{'Your Name':name,'Your Email':'person@example.com','What is it you would like us to fix ?':msg},'Select active articles':kb,'Message a model':m(cls),'Message a model1':m(ev)};
+const t=run('build-ticket.js',n,{});n['Build ticket']=t;const e=run('prepare-email.js',n,t);
+console.log(JSON.stringify({priority:t.priority,esc:t.escalationStatus,reason:t.escalationReason,ground:t.groundingIssue,steps:t.supportedSteps,final:e.escalationStatus,text:e.safe.autoReplyText,greet:e.safe.greeting}))}
+sc('Avery','The password reset email never arrived.',{priority:'Low',category:'Question',summary:'x',sentiment:'Neutral',reason:'x'},{kbStatus:'covered',escalationRequired:false,customerResponse:'draft',relevantArticleId:'kb_reset',relevantSection:art2.title,supportedSteps:['Check your spam or junk folder for the reset message.','Wait five minutes before requesting another reset email.'],unsupportedParts:[]});
+sc('Jordan','Nobody on our team can sign in since this morning.',{priority:'Urgent',category:'Bug',summary:'x',sentiment:'Negative',reason:'x'},{kbStatus:'not_covered',escalationRequired:true,customerResponse:'draft',supportedSteps:[],unsupportedParts:['team-wide sign-in failure']});
+sc('Sam','My CSV export is stuck on Preparing.',{priority:'Medium',category:'Bug',summary:'x',sentiment:'Neutral',reason:'x'},{kbStatus:'covered',escalationRequired:false,customerResponse:'draft',relevantArticleId:'kb_export',relevantSection:art.title,supportedSteps:['Clear your browser cache and start the export again.'],unsupportedParts:[]});
