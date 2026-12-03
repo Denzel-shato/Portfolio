@@ -215,3 +215,5 @@ footer .wrap a{min-height:44px}
 nav a,details a,.more,footer a{min-width:44px}
 .trace-panel .row:last-child{border-bottom:0}
 @media(max-width:899px){.cs thead{display:table-header-group;position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+header summary{min-width:44px;justify-content:center}

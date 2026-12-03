@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
     env:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
@@ -29,9 +30,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Resolve lockfile once, then install deterministically
+      - name: Reuse the first verified-build lockfile
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts; fi
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then
+            gh run download 47210923341 --repo Denzel-shato/Portfolio --name phase2-foundation-review --dir "$RUNNER_TEMP/phase2-lock"
+            cp "$RUNNER_TEMP/phase2-lock/package-lock.json" package-lock.json
+          fi
           npm ci
       - name: Type check and static production build
         run: |
