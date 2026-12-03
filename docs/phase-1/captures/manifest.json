@@ -1,0 +1,310 @@
+{
+  "format": "WebP lossless; original pixel resolution except labeled crops",
+  "encoder": "Pillow 12.3.0",
+  "data": "Synthetic demo data. Genuine app renders. Not proof of live delivery, live video calling or production security.",
+  "sources": {
+    "support-desk": {
+      "repository": "Denzel-shato/ai-support-desk",
+      "run": 47196208700,
+      "artifact": 15770623648,
+      "commit": "cbcc5ea814e6bcbc7feea2f97d235efaf183668b",
+      "capturedAt": "2026-12-03T20:29:46.284Z",
+      "fixtureClock": "2026-12-03T14:30:00.000Z",
+      "originalCount": 19
+    },
+    "taskly": {
+      "repository": "Denzel-shato/taskly",
+      "run": 47199393289,
+      "artifact": 15770529863,
+      "commit": "4ac55d70bb53f00dfe653ebb6321f1b743f42a1b",
+      "capturedAt": "2026-12-03T20:48:20.779Z",
+      "fixtureClock": "2026-12-03T14:30:00.000Z",
+      "originalCount": 8
+    },
+    "chatflow": {
+      "repository": "Denzel-shato/Chatflow-",
+      "run": 47199399285,
+      "artifact": 15772390619,
+      "commit": "19a34cd38df6299d33d022e10ea7b2a637b7b690",
+      "capturedAt": "2026-12-03T20:47:46.841Z",
+      "fixtureClock": "2026-12-03T14:30:00.000Z",
+      "originalCount": 6
+    }
+  },
+  "files": [
+    {
+      "file": "SD-00-overview-desktop.webp",
+      "project": "support-desk",
+      "source": "SD-00-overview-desktop.png",
+      "sourceSha256": "bc65c7cb2c822250dfa016398a9fa01cd93dd07429b4c7d44a5e9033b3f3d43c",
+      "sha256": "a3e2dbc9e6e2c2140c68add4f9a59eba35c82cbc4846ed5d7f09a683b466ac09",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 169118,
+      "crop": null
+    },
+    {
+      "file": "SD-00-overview-mobile.webp",
+      "project": "support-desk",
+      "source": "SD-00-overview-mobile.png",
+      "sourceSha256": "9769d6bfcd04725fe16a06134356c29cffa4097c6fc27772e1024be8c99a2f6c",
+      "sha256": "4e09e17e6ed76afd9961a79d248643f41b308090a31281cca2a0845dd1eaa677",
+      "width": 780,
+      "height": 1688,
+      "bytes": 30492,
+      "crop": null
+    },
+    {
+      "file": "SD-01-blocked-reply-desktop.webp",
+      "project": "support-desk",
+      "source": "SD-01-blocked-reply-desktop.png",
+      "sourceSha256": "5f0154fb512ad586745bc810997c1a3f2d67f61bdb8ab440b155857ae527409c",
+      "sha256": "717d5b7599ca0a3fea754d7551369d8f88304b25b6c2291c64ed997691bc561f",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 96496,
+      "crop": null
+    },
+    {
+      "file": "SD-01-blocked-reply-mobile-detail.webp",
+      "project": "support-desk",
+      "source": "SD-01-blocked-reply-mobile-detail.png",
+      "sourceSha256": "149cbf404dedbbee21550e33cad239a4fcc1efcf99391427e721bec5e400d08c",
+      "sha256": "db14aae843db9d32959ec362a91a5413ae1e4a3ec02fba0287da2b7d54d0f34a",
+      "width": 780,
+      "height": 1688,
+      "bytes": 42454,
+      "crop": null
+    },
+    {
+      "file": "SD-01-escalation-reason-desktop-crop.webp",
+      "project": "support-desk",
+      "source": "SD-01-blocked-reply-desktop-full.png",
+      "sourceSha256": "d42bd8dbe093fff1cbe161cb59d0dcf0bd08f63449cc28b2f7938f0e4c1ddc45",
+      "sha256": "7b18183a2bbef841a0f12859133e9a2f1f7bf7060b7688d8f1bcb40cab0e895a",
+      "width": 776,
+      "height": 824,
+      "bytes": 16494,
+      "crop": [
+        2072,
+        1784,
+        2848,
+        2608
+      ]
+    },
+    {
+      "file": "SD-01-escalation-reason-mobile-crop.webp",
+      "project": "support-desk",
+      "source": "SD-01-blocked-reply-mobile-full.png",
+      "sourceSha256": "83c26f53396362ae92388ab8d6349f18e396a9bcea93af1194f0ba1e306a8de5",
+      "sha256": "3f3f49c676ce5ae0d719d328ec2b922d51dbb879629e407cd41c3a7503d3d18b",
+      "width": 780,
+      "height": 880,
+      "bytes": 16588,
+      "crop": [
+        0,
+        5360,
+        780,
+        6240
+      ]
+    },
+    {
+      "file": "SD-02-escalations-desktop.webp",
+      "project": "support-desk",
+      "source": "SD-02-escalations-desktop.png",
+      "sourceSha256": "2595843f3fb72f8a19b05994626cb61fcda8f99410af67117eafda787748a4fb",
+      "sha256": "52f3fa1dec0252debe46ed6dc5ce1d88d76d6e0dc3b54d08cafe09114bfaad5b",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 104382,
+      "crop": null
+    },
+    {
+      "file": "SD-02-escalations-mobile.webp",
+      "project": "support-desk",
+      "source": "SD-02-escalations-mobile.png",
+      "sourceSha256": "79f6d419f74d17fd9f19ca14fdef2f4941d8420c3b07627ba6a22b7c247232cc",
+      "sha256": "6310f47736a4c1b0fdc5f5c7b268c82188710c66a7e011e6f4c9d81d67dc5729",
+      "width": 780,
+      "height": 1688,
+      "bytes": 27366,
+      "crop": null
+    },
+    {
+      "file": "SD-03-knowledge-desktop.webp",
+      "project": "support-desk",
+      "source": "SD-03-knowledge-desktop.png",
+      "sourceSha256": "55b699198940634383944d18464b787ca544632b8826a42d443dda6e5925c639",
+      "sha256": "aa56263cc38f964ec32d59af741d982ca05a86048fa5b23e3ad97dc79cc6a3b2",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 78534,
+      "crop": null
+    },
+    {
+      "file": "SD-03-knowledge-mobile-detail.webp",
+      "project": "support-desk",
+      "source": "SD-03-knowledge-mobile-detail.png",
+      "sourceSha256": "7fdb71e3921b3d5ad78ee8578074080817663b2b90e9e1a66e607f4b727272e3",
+      "sha256": "8f6b5e29c18ecb512f3d99721019eb089c5b83ffff30de754788b83056206aea",
+      "width": 780,
+      "height": 1688,
+      "bytes": 43150,
+      "crop": null
+    },
+    {
+      "file": "SD-04-delivery-unknown-desktop.webp",
+      "project": "support-desk",
+      "source": "SD-04-delivery-unknown-desktop.png",
+      "sourceSha256": "67e851e0de22c0beb3c64d269734bc46f3d605912f9a99b36355d8a84b68ddcd",
+      "sha256": "3ef12a632c0f41712421820d9af7b6012a77288ed6a81ddb2eb916e3fdea2f4b",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 101092,
+      "crop": null
+    },
+    {
+      "file": "SD-04-delivery-unknown-mobile-detail.webp",
+      "project": "support-desk",
+      "source": "SD-04-delivery-unknown-mobile-detail.png",
+      "sourceSha256": "c0f1f007b2e3106c13048052ecbe7b2b1436c75a3f7d7bdccb15871ece19fe10",
+      "sha256": "f34287573165c51c3c30a708c265e815d999613cfeb0b5123274fe68387eabc5",
+      "width": 780,
+      "height": 1688,
+      "bytes": 48090,
+      "crop": null
+    },
+    {
+      "file": "TK-00-agency-overview-desktop.webp",
+      "project": "taskly",
+      "source": "TK-00-agency-overview-desktop.png",
+      "sourceSha256": "8569fce2827eda58730798f61916f7ba9f54ee72e99467704883e9f23d8c1178",
+      "sha256": "a16faf568fe8132024aa2289aff6913b0eba267a97b3ebc1ddd704e5c8b1740b",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 356872,
+      "crop": null
+    },
+    {
+      "file": "TK-00-agency-overview-mobile.webp",
+      "project": "taskly",
+      "source": "TK-00-agency-overview-mobile.png",
+      "sourceSha256": "a16787fae88e2ffde4f9a9727a639eeee21b621b307484917b8121216e308668",
+      "sha256": "9f9d64b786434f769cab9bc235aba31df065839899eaa45fab6261aa41d87d11",
+      "width": 780,
+      "height": 1688,
+      "bytes": 126068,
+      "crop": null
+    },
+    {
+      "file": "TK-01-project-desktop.webp",
+      "project": "taskly",
+      "source": "TK-01-project-desktop.png",
+      "sourceSha256": "6afb525140d848a33cd9ccd5d28319564319f9c90cdf980c9cef1ca47435591c",
+      "sha256": "0398a2810a3798af4d1629418eb909398fbe06111b5ab7ce5a1b86661762659d",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 161624,
+      "crop": null
+    },
+    {
+      "file": "TK-01-project-mobile.webp",
+      "project": "taskly",
+      "source": "TK-01-project-mobile.png",
+      "sourceSha256": "bf65b2485de0c1a0166534772a05deb6b411952a0d19b84b4592ee64848e9d4d",
+      "sha256": "d801a79763ffb84d0a729cee7f201777705b2e490f394db01cf12d2fc70c35c9",
+      "width": 780,
+      "height": 1688,
+      "bytes": 47598,
+      "crop": null
+    },
+    {
+      "file": "TK-02-invoice-desktop.webp",
+      "project": "taskly",
+      "source": "TK-02-invoice-desktop.png",
+      "sourceSha256": "e5b8bc37ffa8fde78b36428baebc4fe2495029172e7744e571ec25a1384e90b3",
+      "sha256": "f6ef52ba670d8c210af67bee78024604fae801100a1680a8fa4947a5ab38f5ed",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 104362,
+      "crop": null
+    },
+    {
+      "file": "TK-02-invoice-mobile.webp",
+      "project": "taskly",
+      "source": "TK-02-invoice-mobile.png",
+      "sourceSha256": "ffb016dbdc9f429a2a467575f648ec03d0cfb73712beb1fd80c3cf102a926b4f",
+      "sha256": "6a20857e59949c91abe7d3c59ac6c0753477e7c0f19312ce260db2f04d1bc2e1",
+      "width": 780,
+      "height": 1688,
+      "bytes": 46506,
+      "crop": null
+    },
+    {
+      "file": "TK-03-client-portal-desktop.webp",
+      "project": "taskly",
+      "source": "TK-03-client-portal-desktop.png",
+      "sourceSha256": "8be9af541966b3550e791ef9fefa69d69e83cb01e6609993caa54039904ce03f",
+      "sha256": "6510e10a1de0bb7b93aee334d361cbf59c320f5946670b26ab5fab6c47269dd4",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 280818,
+      "crop": null
+    },
+    {
+      "file": "TK-03-client-portal-mobile.webp",
+      "project": "taskly",
+      "source": "TK-03-client-portal-mobile.png",
+      "sourceSha256": "445787784f274da3e064ca9fdfae119d7ec9a685f170d2236f91983524482b60",
+      "sha256": "2d6b292c76cb25f02292bd18fdb0897b8456558fd8d47c00b1f8454330c56934",
+      "width": 780,
+      "height": 1688,
+      "bytes": 123968,
+      "crop": null
+    },
+    {
+      "file": "CF-01-conversation-desktop.webp",
+      "project": "chatflow",
+      "source": "CF-01-conversation-desktop.png",
+      "sourceSha256": "37fc41706bb928bbcb31f6221e9db0296b460d8791fa86feb59413df0cb21d54",
+      "sha256": "ed5a8e353d37043f8e4a08abd6a537092ac05e4bed4b50679e0f9cfbec0de81d",
+      "width": 2880,
+      "height": 1800,
+      "bytes": 73480,
+      "crop": null
+    },
+    {
+      "file": "CF-01-conversation-mobile.webp",
+      "project": "chatflow",
+      "source": "CF-01-conversation-mobile.png",
+      "sourceSha256": "8d2999994c642249520367ea73e03e9a78277fea58ad514da2812c9ddba26e1f",
+      "sha256": "608747682b870e011c493cb5b3dee6accb96c48602e515af0009f8edb5ffaa10",
+      "width": 780,
+      "height": 1688,
+      "bytes": 34896,
+      "crop": null
+    },
+    {
+      "file": "CF-02-incoming-call-mobile.webp",
+      "project": "chatflow",
+      "source": "CF-02-incoming-call-mobile.png",
+      "sourceSha256": "41e5902a42ef166dcad515adc3a63e405603f29fda27e06eb075ae504bc88f11",
+      "sha256": "5a5b3679f99cd00c7733812569b6f862b42a391592b60fc13138f316a87c3555",
+      "width": 780,
+      "height": 1688,
+      "bytes": 18398,
+      "crop": null
+    },
+    {
+      "file": "CF-03-call-history-mobile.webp",
+      "project": "chatflow",
+      "source": "CF-03-call-history-mobile.png",
+      "sourceSha256": "6502e6f75105393cc89d0f241bc9ef89a67b4b0fa2a5b8fb46bf863d7195cd3d",
+      "sha256": "5f6a104e079c6bc294ba1725dc7a79b053e7d1153d8f58ccf1da4ca9e95013ef",
+      "width": 780,
+      "height": 1688,
+      "bytes": 21100,
+      "crop": null
+    }
+  ]
+}
