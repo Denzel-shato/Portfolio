@@ -336,3 +336,13 @@ header details[open]>div{box-shadow:0 1px 0 var(--ink)}
 @keyframes dialog-arrive{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes page-out{to{opacity:0}}
 @keyframes page-in{from{opacity:0}}
+
+/* Hosted product actions and the case-study access note. */
+.live-project-link{gap:8px;text-align:center}
+.project-actions{gap:16px 24px}
+.demo-access{margin-bottom:48px}
+.demo-access .main{border-top:1px solid var(--rule);padding-top:24px}
+.demo-access h2{font-size:26px;line-height:32px;margin-bottom:0}
+.demo-access p{font-family:var(--font-sg),system-ui,sans-serif;font-size:17px;line-height:27px;max-width:68ch}
+.demo-access .label{font-size:13px;line-height:18px}
+@media(max-width:899px){.demo-access{margin-bottom:32px}.project-actions{gap:8px}.demo-access .main{padding-top:16px}}

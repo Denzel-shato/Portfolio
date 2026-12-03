@@ -74,7 +74,12 @@ export function MotionEnhancement(){
     closeButton.current?.focus();
     return ()=>{document.documentElement.classList.remove("capture-modal-open");};
   },[capture]);
+  function dismiss(){
+    document.documentElement.classList.remove("capture-modal-open");
+    dialog.current?.close();
+  }
   function onClose(){
+    document.documentElement.classList.remove("capture-modal-open");
     setCapture(null);setActual(false);
     const link=opener.current;
     opener.current=null;
@@ -85,9 +90,9 @@ export function MotionEnhancement(){
     scrollArea.current?.scrollTo(0,0);
   }
   if(!capture)return null;
-  return <dialog ref={dialog} className="capture-dialog" aria-labelledby="capture-dialog-title" onClose={onClose}>
+  return <dialog ref={dialog} className="capture-dialog" aria-labelledby="capture-dialog-title" onClose={onClose} onCancel={e=>{e.preventDefault();dismiss();}}>
     <div className="capture-dialog-shell">
-      <div className="capture-dialog-heading"><div><p className="label">Product evidence · synthetic demo data</p><h2 id="capture-dialog-title">{capture.title}</h2></div><button type="button" ref={closeButton} className="viewer-control" onClick={()=>dialog.current?.close()}>Close <span aria-hidden="true">×</span></button></div>
+      <div className="capture-dialog-heading"><div><p className="label">Product evidence · synthetic demo data</p><h2 id="capture-dialog-title">{capture.title}</h2></div><button type="button" ref={closeButton} className="viewer-control" onClick={dismiss}>Close <span aria-hidden="true">×</span></button></div>
       <div className="capture-toolbar"><button type="button" className="viewer-control" aria-pressed={actual} onClick={toggleActual}>Actual pixels</button><span className="label">{capture.width} × {capture.height} px</span><a className="viewer-control" href={capture.src} target="_blank" rel="noopener noreferrer">Open original <span className="visually-hidden">(new tab)</span><span aria-hidden="true">↗</span></a></div>
       <div ref={scrollArea} tabIndex={0} role="region" aria-label="Scrollable product screenshot" className={"capture-scroll"+(actual?" actual":"")}><img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height}/></div>
       <p className="label viewer-hint">{actual?"Scroll to inspect the original pixels.":"Fitted to the window. Choose Actual pixels to inspect fine details."}</p>

@@ -1,8 +1,8 @@
 import type {FigureProps} from "@/components/product-figure";
-import {CONTACT,SUPPORT_CASE} from "@/content/site";
+import {CONTACT,SUPPORT_CASE,type LiveProjectSlug} from "@/content/site";
 
 export type Project = {
- number:1|2|3; slug:string; title:string; href:string; repo:string; standfirst:string; description:string; status:string; stack:string; figure:FigureProps;
+ number:1|2|3; slug:LiveProjectSlug; title:string; href:string; repo:string; standfirst:string; description:string; status:string; stack:string; figure:FigureProps;
 };
 export const PROJECTS:readonly Project[]=[
  {number:1,slug:"ai-support-desk",title:"AI Support Desk",href:SUPPORT_CASE,repo:CONTACT.github+"/ai-support-desk",standfirst:"Automation for answerable requests, with people in charge of the rest.",description:"A support pipeline that classifies incoming requests, checks proposed guidance against staff-written articles, and gives uncertain cases a human review path.",status:"Self-initiated build; live operation not independently verified.",stack:"Next.js · Firebase · n8n · Gemini",figure:{id:"SD / 01",desktop:"SD-00-overview-desktop",mobile:"SD-00-overview-mobile",title:"The support operation",description:"Ticket activity, priorities and the recent queue.",alt:"AI Support Desk dashboard with fictional requests."}},

@@ -1,3 +1,4 @@
+import {DemoAccess} from "@/components/live-project";
 import type { Metadata } from "next";
 import {CONTACT} from "@/content/site";
 import {CONSTRAINTS,DECISIONS,FAILURE_CASES,LIMITATIONS,NEXT_STEPS} from "@/content/support-case";
@@ -17,6 +18,7 @@ export default function SupportCase(){
     <p className="label side">Case study · Self-initiated project</p><h1 className="full" style={{marginTop:32}}>AI Support Desk</h1><p className="lead main" style={{marginTop:32}}>Automating the replies that can be checked, and handing the rest to a person.</p>
     <div className="full facts">{[["Role","Design and development"],["Parts","Intake workflow, operator dashboard, send workflow"],["Stack","Next.js, TypeScript, Firestore, n8n, Gemini, Gmail"],["Status","Not verified as a live deployment"]].map(([k,v])=><p key={k}><span className="label">{k}</span>{v}</p>)}</div>
   </div></section>
+  <DemoAccess slug="ai-support-desk"/>
   <div className="wrap"><ProductFigure id="SD / 03" desktop="SD-02-escalations-desktop" mobile="SD-02-escalations-mobile" title="A queue for human review" description="The escalated requests, their priorities and recorded reasons. The covered request is not escalated." mobileDescription="Escalation totals, urgent and high-priority counts, and tickets awaiting attention." alt="AI Support Desk escalation queue with fictional tickets and escalation statistics." eager/></div>
   <CaseSection number="02" label="Problem"><h2>When can a reply leave unread?</h2><p>Support requests arrive unsorted. Some match an answer the team has already written; others are urgent or unfamiliar. A language model can sort and draft quickly, but its output can be wrong, malformed, or steered by whatever a stranger typed into the form. The question I designed around was not how to generate a reply. It was when a reply can leave without anyone reading it.</p></CaseSection>
   <CaseSection number="03" label="Constraints"><h2>What the design has to survive.</h2><Items items={CONSTRAINTS}/></CaseSection>

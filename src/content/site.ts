@@ -14,3 +14,11 @@ export const PROCESS=[
  {title:"Review working software",description:"You see progress you can try and redirect early."},
  {title:"Take it over",description:"Code, setup notes, known limitations, and an agreed period for fixing launch issues."}
 ] as const;
+
+/** Known hosted project URLs. Deployment health and dedicated demo access must be verified before launch. */
+export const LIVE_PROJECTS={
+ "ai-support-desk":{title:"AI Support Desk",url:"https://ai-support-desk-seven.vercel.app/login"},
+ "taskly":{title:"Taskly",url:"https://tasklyproject.vercel.app/"},
+ "chatflow":{title:"ChatFlow",url:"https://chat-flow-41057.web.app/"}
+} as const;
+export type LiveProjectSlug=keyof typeof LIVE_PROJECTS;

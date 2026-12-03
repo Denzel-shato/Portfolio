@@ -199,6 +199,7 @@ try{
    const filename="inspector-"+width+".png";
    await s.page.screenshot({path:join(output,filename),animations:"disabled"});report.previewFiles.push(filename);
    await s.page.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+   await s.page.waitForFunction(()=>!document.documentElement.classList.contains("capture-modal-open"));
    check(await link.evaluate(el=>el===document.activeElement),"Viewer did not restore focus");
    check(await s.page.locator("html").evaluate(el=>!el.classList.contains("capture-modal-open")),"Viewer left scroll lock");
    check(!s.problems.length,JSON.stringify(s.problems));

@@ -1,3 +1,4 @@
+import {DemoAccess} from "@/components/live-project";
 import type {CaseStudy} from "@/content/projects";
 import {CaseSection,Evidence} from "@/components/section";
 import {ProductFigure} from "@/components/product-figure";
@@ -11,6 +12,7 @@ export function ProjectCase({study:s}:{study:CaseStudy}){
     <p className="label side">Case study · Self-initiated project</p><h1 className="full">{p.title}</h1><p className="lead main">{p.standfirst}</p>
     <div className="full facts">{[["Role","Design and development"],["Parts",s.parts],["Stack",p.stack],["Status",p.status]].map(([k,v])=><p key={k}><span className="label">{k}</span>{v}</p>)}</div>
   </div></section>
+  <DemoAccess slug={p.slug}/>
   <div className="wrap"><ProductFigure {...p.figure} eager/></div>
   <CaseSection number="02" label="Problem"><h2>The problem behind the product.</h2><p>{s.problem}</p></CaseSection>
   <CaseSection number="03" label="Constraints"><h2>What the design needs to account for.</h2><Items items={s.constraints}/></CaseSection>
