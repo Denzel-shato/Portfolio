@@ -1,0 +1,67 @@
+name: Verify Phase 4 signature interactions
+on:
+  push:
+    branches: [phase-4/signature-interactions]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'public/**'
+      - '.github/workflows/phase4-complete.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phase-4/signature-interactions'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Audit all resolved dependencies
+        run: |
+          mkdir -p test-results/phase-4
+          npm audit --audit-level=high --json > test-results/phase-4/dependency-audit.json
+      - name: Type check and static production build
+        run: |
+          npm run typecheck
+          npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify all nine routes plus enhanced interactions
+        run: npm run verify
+      - name: Record verification evidence
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "phase-4/signature-interactions"
+          cp test-results/phase-4/verification.json docs/phase-4/verification.json
+          cp test-results/phase-4/dependency-audit.json docs/phase-4/dependency-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/phase-4/verification.json docs/phase-4/dependency-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record verified Phase 4 interaction checks"
+          git push origin HEAD:refs/heads/phase-4/signature-interactions
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: phase4-interaction-review
+          path: test-results/phase-4/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase4-static-preview
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
