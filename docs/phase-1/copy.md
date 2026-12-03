@@ -14,7 +14,7 @@ Status: final draft for Dee's approval. American English. Items that depend on a
 ### 1. Opening
 - Kicker: Independent software developer and automation consultant
 - H1: Software that knows when to hand off to a person.
-- Standfirst: I'm Denzel Shato. I design and build custom software, automations, and integrations for founders, SaaS companies, and development agencies. The work below is shown working, with its limits written down.
+- Standfirst: I'm Denzel Shato. I design and build custom software, automations, and integrations for founders, SaaS companies, and development agencies. Each project below comes with its limits written down.
 - Primary action: Discuss a project
 - Secondary action: Read the AI Support Desk case study
 
