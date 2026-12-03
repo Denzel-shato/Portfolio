@@ -217,3 +217,32 @@ nav a,details a,.more,footer a{min-width:44px}
 @media(max-width:899px){.cs thead{display:table-header-group;position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 header summary{min-width:44px;justify-content:center}
+
+/* Phase 3: interior pages use the existing editorial spine. */
+.inner-hero h1{margin:32px 0 0}
+.inner-hero .main{margin-top:32px}
+.work-entry{padding-top:0}
+.project-index-status{margin-top:24px;max-width:68ch}
+.single-phone{max-width:390px;margin-inline:auto}
+.contact .contact-button{background:var(--white);color:var(--blue)}
+.contact .contact-button:hover{background:var(--paper);color:var(--ink)}
+.service-detail{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule);padding:32px 0 48px}
+.service-detail .service-number{grid-column:1/2}
+.service-detail .service-title{grid-column:2/6}
+.service-detail .service-body{grid-column:7/13}
+.service-detail ul,.brief-help ul{padding-left:20px}
+.service-detail li+li,.brief-help li+li{margin-top:8px}
+.brief-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
+.brief-help{grid-column:1/5}
+.brief-form{grid-column:6/13;min-width:0}
+.brief-form form{display:grid;gap:24px}
+.form-field{display:grid;gap:8px;min-width:0}
+.form-field label{font-size:15px;font-weight:600}
+.form-field input,.form-field select,.form-field textarea{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--sec);border-radius:2px;padding:12px 14px}
+.form-field textarea{resize:vertical;min-height:160px}
+.form-field small,.form-note{color:var(--sec);font-size:14px;line-height:21px}
+.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-status{padding:16px 0;border-top:1px solid var(--rule);font-size:15px}
+.brief-form button.btn{border:0;cursor:pointer;justify-content:center}
+.brief-form .draft-output{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--white);padding:16px;border:1px solid var(--rule);font:inherit;min-height:96px}
+@media(max-width:899px){.inner-hero h1{margin-top:24px}.inner-hero .main{margin-top:24px}.service-detail{display:block;padding:24px 0 40px}.service-detail .service-title{margin:12px 0 16px}.brief-grid{display:block}.brief-form{margin-top:40px}.form-pair{grid-template-columns:1fr}}
