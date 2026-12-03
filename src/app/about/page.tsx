@@ -1,7 +1,7 @@
-import type {Metadata} from "next";
+import {pageMetadata} from "@/content/metadata";
 import {PageIntro,Closing} from "@/components/page-frame";
 import {CONTACT} from "@/content/site";
-export const metadata:Metadata={title:"About",description:"Denzel Shato, independent software developer and automation consultant based in Harare, Zimbabwe."};
+export const metadata=pageMetadata("/about/");
 export default function About(){return <>
  <PageIntro label="About · Harare, Zimbabwe" title={<>Product thinking. <em>Engineering discipline.</em></>} lead="I’m Denzel Shato, also known as Dee, an independent developer based in Harare, Zimbabwe. I work at the point where software design meets the systems underneath."/>
  <section style={{paddingTop:0}}><div className="wrap g open rule"><p className="label side">Approach</p><div className="main stack"><p className="serif">I like making the common path simple, and deciding what happens when it isn’t. A polished interface matters, but so does the behavior behind it: who can make a change, what happens when an integration fails, and what the next person needs to maintain the code.</p><p>My self-initiated projects explore those questions through support automation, agency-client workflows and real-time communication.</p><a className="more" href="/work/">Explore the work</a></div></div></section>

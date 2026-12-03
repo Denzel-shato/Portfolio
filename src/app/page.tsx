@@ -1,3 +1,5 @@
+import {pageMetadata} from "@/content/metadata";
+export const metadata=pageMetadata("/");
 import {LiveProjectLink,DemoLoginLink} from "@/components/live-project";
 import {CONTACT,PROCESS,SERVICES,SUPPORT_CASE} from "@/content/site";
 import {ProductFigure} from "@/components/product-figure";

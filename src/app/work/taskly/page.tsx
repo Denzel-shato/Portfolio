@@ -1,5 +1,5 @@
-import type {Metadata} from "next";
+import {pageMetadata} from "@/content/metadata";
 import {ProjectCase} from "@/components/project-case";
 import {TASKLY} from "@/content/projects";
-export const metadata:Metadata={title:"Taskly",description:"A case study in agency-client workflows, relationship-based data and invoice state."};
+export const metadata=pageMetadata("/work/taskly/");
 export default function Page(){return <ProjectCase study={TASKLY}/>}

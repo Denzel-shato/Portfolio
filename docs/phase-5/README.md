@@ -1,0 +1,8 @@
+# Phase 5 — Launch readiness
+Starting from owner-approved Phase 4 design and shared demo access at 347d12b. This branch is a release candidate, not a deployed release.
+- Keep the original capture files unchanged. Generate 1440x900 WebP display variants on Linux CI; use srcset for desktop plates, keep mobile sources and inspect links to lossless originals. Commit derivative assets and hashes after successful verification. Local development does not need sharp for resizing.
+- Record gzip and Brotli estimates separately; do not confuse either with measurements on a CDN. The original JS budget is 130 KB; the inherited Next runtime was above it under gzip. Brotli is a hosting compression option, not removal of code. Record any missed targets.
+- Page-specific canonical, description, OG/Twitter metadata, sitemap, favicon and new social card. Preview noindex remains in metadata, headers and robots. This is intentional until owner approval and actual infrastructure checks.
+- CSP restricts origins and framing; static Next requires inline scripts/styles in this implementation, so unsafe-inline is explicitly retained. No claim of a strict nonce/hash CSP. Browser test checks violations.
+- Full Chromium regression plus Firefox/WebKit smoke checks, Lighthouse local preview (no public site change). Actual mobile Safari/device checks and real network measurements still required.
+- No real services, passwords, DNS records, or mail are changed here. Shared demo credentials were approved by the owner, but live data isolation and email restrictions have not been verified. Do not publish before confirming the operator account cannot expose real data or send unrestricted messages.

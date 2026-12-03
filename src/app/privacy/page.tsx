@@ -1,8 +1,8 @@
-import type {Metadata} from "next";
+import {pageMetadata} from "@/content/metadata";
 import {PageIntro} from "@/components/page-frame";
 import {CaseSection} from "@/components/section";
 import {CONTACT} from "@/content/site";
-export const metadata:Metadata={title:"Privacy",description:"How this portfolio preview handles information and contact enquiries."};
+export const metadata=pageMetadata("/privacy/");
 export default function Privacy(){return <article className="cs">
  <PageIntro label="Privacy" title="Information and contact." lead="This notice describes the current portfolio preview. It will be reviewed against the actual hosting and contact services before public launch."/>
  <CaseSection number="01" label="Browsing"><h2>Viewing the website.</h2><p>The current build is a static website. It does not include advertising trackers, analytics scripts or an account system. Fonts and portfolio images are served with the site. Hosting infrastructure may keep access logs; the provider and retention settings must be confirmed for the final deployment.</p></CaseSection>

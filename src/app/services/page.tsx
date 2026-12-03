@@ -1,7 +1,7 @@
-import type {Metadata} from "next";
+import {pageMetadata} from "@/content/metadata";
 import {PageIntro,Closing} from "@/components/page-frame";
 import {SERVICES,PROCESS} from "@/content/site";
-export const metadata:Metadata={title:"Services",description:"Custom software and SaaS, AI automation, UX consulting and API integrations."};
+export const metadata=pageMetadata("/services/");
 const details=[
  {items:["Client portals and business dashboards","Scoped SaaS products and internal applications","Authentication, role-aware workflows and data integrations"],proof:"See Taskly",href:"/work/taskly/"},
  {items:["Intake, classification and routing workflows","Knowledge-grounded AI assistance and human review","Retry, duplicate and failure-handling design"],proof:"See AI Support Desk",href:"/work/ai-support-desk/"},

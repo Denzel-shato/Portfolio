@@ -1,11 +1,11 @@
 import {DemoAccess} from "@/components/live-project";
-import type { Metadata } from "next";
+import {pageMetadata} from "@/content/metadata";
 import {CONTACT} from "@/content/site";
 import {CONSTRAINTS,DECISIONS,FAILURE_CASES,LIMITATIONS,NEXT_STEPS} from "@/content/support-case";
 import {CaseSection,Evidence} from "@/components/section";
 import {ProductFigure} from "@/components/product-figure";
 
-export const metadata:Metadata={title:"AI Support Desk",description:"An evidence-led case study on grounded support automation, human review and delivery reconciliation."};
+export const metadata=pageMetadata("/work/ai-support-desk/");
 function Items({items,ordered=false}:{items:readonly string[];ordered?:boolean}){
  const List=ordered?"ol":"ul";return <List>{items.map(s=><li key={s}>{s}</li>)}</List>
 }

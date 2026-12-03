@@ -1,15 +1,17 @@
 import {createServer} from "node:http";
 import {readFileSync,statSync,mkdirSync,writeFileSync,readdirSync} from "node:fs";
 import {resolve,join,extname,sep} from "node:path";
-import {gzipSync} from "node:zlib";
+import {gzipSync,brotliCompressSync,constants} from "node:zlib";
 import {execFileSync} from "node:child_process";
-import {chromium} from "@playwright/test";
+import {chromium,firefox,webkit} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const root=resolve("out"), output=resolve("test-results/phase-4");
+const root=resolve("out"), output=resolve("test-results/phase-5");
 mkdirSync(output,{recursive:true});
 const manifest=JSON.parse(readFileSync("docs/phase-1/captures/manifest.json","utf8"));
-const assets=new Map(manifest.files.map(f=>[f.file,f]));
+const variants=JSON.parse(readFileSync("docs/phase-5/display-images.json","utf8"));
+const assets=new Map([...manifest.files,...variants].map(f=>[f.file,f]));
+const csp=readFileSync(join(root,"_headers"),"utf8").match(/Content-Security-Policy: ([^\n]+)/)[1];
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json",".txt":"text/plain",".webp":"image/webp",".woff2":"font/woff2",".png":"image/png",".ico":"image/x-icon",".svg":"image/svg+xml"};
 const server=createServer((req,res)=>{
   try{
@@ -19,13 +21,13 @@ const server=createServer((req,res)=>{
     if(statSync(p).isDirectory())p=join(p,"index.html");
     const data=readFileSync(p);
     const type=mime[extname(p)]||"application/octet-stream";
-    res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store"});
+    res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","Content-Security-Policy":csp,"X-Robots-Tag":"noindex, nofollow","X-Content-Type-Options":"nosniff"});
     res.end(data);
   }catch{res.writeHead(404,{"Content-Type":"text/html; charset=utf-8"});res.end(readFileSync(join(root,"404.html")));}
 });
 await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
 const origin="http://127.0.0.1:"+server.address().port;
-const report={complete:false,sourceCommit:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),checkedAt:new Date().toISOString(),viewportChecks:[],accessibility:[],interactions:[],initialBudgets:[],limitations:["Chromium on CI only. No physical-device, production network, mailbox, booking or live-service tests.","Transfer sizes are estimated from the local export with gzip compression, not measured on a deployed host.","Performance targets remain provisional until Phase 5."],previewFiles:[]};
+const report={complete:false,sourceCommit:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),checkedAt:new Date().toISOString(),viewportChecks:[],accessibility:[],interactions:[],initialBudgets:[],limitations:["Chromium full regression and Firefox/WebKit smoke checks on CI. No physical-device, production network, mailbox, booking or live-service tests.","Transfer sizes are estimated from the local export with gzip compression, not measured on a deployed host.","Performance targets remain provisional until Phase 5."],previewFiles:[]};
 const checkpoint=()=>writeFileSync(join(output,"verification.json"),JSON.stringify(report,null,2)+"\n");
 checkpoint();
 const check=(ok,message)=>{if(!ok)throw Error(message)};
@@ -54,7 +56,7 @@ async function open(width,height,opts={}){
   page.on("pageerror",e=>problems.push("Script error: "+e.message));
   page.on("response",r=>{if(r.status()>=400)problems.push("HTTP "+r.status()+" "+r.url())});
   await page.addInitScript(()=>{
-    window.__portfolioCLS=0;
+    window.__portfolioCLS=0;window.__portfolioCsp=[];document.addEventListener("securitypolicyviolation",e=>window.__portfolioCsp.push(e.violatedDirective));
     try{new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__portfolioCLS+=entry.value}).observe({type:"layout-shift",buffered:true})}catch{}
   });
   return {context,page,problems,requests};
@@ -73,7 +75,7 @@ async function geometry(s,width,route){
   const info=await s.page.evaluate(()=>{
     const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none";
     return {scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,h1:document.querySelectorAll("h1").length,
-      robots:document.querySelector('meta[name="robots"]')?.content,
+      robots:document.querySelector('meta[name="robots"]')?.content,canonical:document.querySelector('link[rel="canonical"]')?.href,description:document.querySelector('meta[name="description"]')?.content,ogImage:document.querySelector('meta[property="og:image"]')?.content,cspViolations:window.__portfolioCsp||[],
       images:[...document.querySelectorAll(".shot img")].map(im=>({file:new URL(im.currentSrc).pathname.split("/").at(-1),loaded:im.complete&&im.naturalWidth>0,w:im.getBoundingClientRect().width,h:im.getBoundingClientRect().height,alt:im.alt,caption:im.closest("figure")?.innerText||""})),
       small:[...document.querySelectorAll("a,button,summary,input,select,textarea")].filter(visible).filter(e=>!e.classList.contains("skip-link")).map(e=>({text:e.innerText,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})).filter(e=>e.w<43.5||e.h<43.5),
       activeAnimations:document.getAnimations().filter(a=>a.playState==="running").length,
@@ -83,6 +85,9 @@ async function geometry(s,width,route){
   check(info.scrollWidth<=width+1&&info.bodyWidth<=width+1,route.name+" "+width+" overflow "+JSON.stringify(info));
   check(info.h1===1,"Expected exactly one h1");
   check(info.robots?.includes("noindex"),"Preview indexing guard missing");
+  check(info.canonical==="https://denzelshato.com"+route.path,"Canonical missing or incorrect: "+route.path);
+  check(info.description&&info.ogImage==="https://denzelshato.com/social-card.png","SEO metadata incomplete: "+route.path);
+  check(!info.cspViolations.length,"CSP violations: "+JSON.stringify(info.cspViolations));
   check(info.images.length===route.count,route.name+" unexpected product image count: "+info.images.length);
   for(const im of info.images){const m=assets.get(im.file);check(m&&im.loaded&&im.alt&&im.caption.includes("synthetic demo data"),"Invalid image "+JSON.stringify(im));check(Math.abs(im.w/im.h-m.width/m.height)<.015,"Distorted image "+im.file);check(im.w>0&&im.w<=width,"Wrong image size");if(width<900)check(!im.file.includes("-desktop"),"Mobile downloaded a desktop asset");}
   check(!info.small.length,route.name+" "+width+" small controls: "+JSON.stringify(info.small));
@@ -92,11 +97,11 @@ async function geometry(s,width,route){
   report.viewportChecks.push({route:route.path,width,noOverflow:true,images:info.images.map(x=>x.file),tapTargets:"44x44px",reducedMotion:true});
 }
 function budget(s,width,route){
-  let total=0,js=0;
+  let total=0,js=0,brTotal=0,brJs=0;
   for(const path of s.requests){
-    let p=resolve(root,"."+decodeURIComponent(path));try{if(statSync(p).isDirectory())p=join(p,"index.html");const data=readFileSync(p);const size=[".html",".js",".css",".txt",".json"].includes(extname(p))?gzipSync(data).length:data.length;total+=size;if(extname(p)===".js")js+=size;}catch{}
+    let p=resolve(root,"."+decodeURIComponent(path));try{if(statSync(p).isDirectory())p=join(p,"index.html");const data=readFileSync(p);const size=[".html",".js",".css",".txt",".json"].includes(extname(p))?gzipSync(data).length:data.length;const compressed=[".html",".js",".css",".txt",".json"].includes(extname(p));const br=compressed?brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:5}}).length:data.length;total+=size;brTotal+=br;if(extname(p)===".js"){js+=size;brJs+=br;}}catch{}
   }
-  return {route:route.path,width,estimatedInitialTransferBytes:total,compressedJavaScriptBytes:js,transferTargetMet:total<900000,jsTargetMet:js<130000};
+  return {route:route.path,width,estimatedInitialTransferBytes:total,compressedJavaScriptBytes:js,transferTargetMet:total<900000,jsTargetMet:js<130000,estimatedBrotliTransferBytes:brTotal,brotliJavaScriptBytes:brJs,brotliJsTargetMet:brJs<130000};
 }
 try{
  browser=await chromium.launch({headless:true});
@@ -254,6 +259,7 @@ try{
  check(await np.locator("header details").getAttribute("open")===null,"Outside click did not close navigation");
  await np.locator("header summary").click();
  await np.setViewportSize({width:1440,height:900});
+ await np.waitForFunction(()=>!document.querySelector("header details")?.hasAttribute("open"));
  check(await np.locator("header details").getAttribute("open")===null,"Desktop breakpoint did not close mobile menu");
  check(await np.getByRole("navigation",{name:"Primary"}).getByRole("link",{name:"Work",exact:true}).getAttribute("aria-current")==="page","Desktop active page missing");
  check(!navigation.problems.length,JSON.stringify(navigation.problems));
@@ -293,6 +299,37 @@ try{
    check(!s.problems.length,JSON.stringify(s.problems));await s.context.close();
  }
  report.interactions.push("Hosted project links, correct demo-account availability and password copy tested locally without signing into hosted services.");
+ check((await fetch(origin+"/social-card.png")).ok,"Social preview image missing");
+ const sitemap=await(await fetch(origin+"/sitemap.xml")).text();
+ for(const route of routes)check(sitemap.includes("<loc>https://denzelshato.com"+route.path+"</loc>"),"Missing sitemap route "+route.path);
+ report.interactions.push("Canonical, description, OG metadata, sitemap and CSP checked across the preview routes.");
+ // The full Chromium suite runs first. Firefox and WebKit get independent smoke coverage.
+ await browser.close();browser=null;
+ report.crossBrowser=[];
+ for(const [engine,launcher] of [["Firefox",firefox],["WebKit",webkit]]){
+   browser=await launcher.launch({headless:true});
+   for(const width of [390,1440]){
+     for(const route of routes){
+       const s=await open(width,width<900?844:900);await load(s,route);await images(s);
+       const before=report.viewportChecks.length;
+       await geometry(s,width,route);
+       const result=report.viewportChecks.pop();
+       check(report.viewportChecks.length===before,"Cross-browser reporting mismatch");
+       report.crossBrowser.push({engine,...result});checkpoint();
+       await s.context.close();
+     }
+   }
+   const s=await open(390,844);await load(s,routes[0]);
+   await s.page.getByRole("tab",{name:"Urgent"}).click();
+   check(await s.page.locator("#s2:visible").count()===1,engine+" trace selection failed");
+   const link=s.page.locator("#work .hero-plate a[data-capture-link]:visible");
+   await link.click();await s.page.getByRole("dialog").waitFor({state:"visible"});
+   await s.page.getByRole("button",{name:"Close",exact:false}).click();
+   await s.page.getByRole("dialog").waitFor({state:"hidden"});
+   check(!s.problems.length,JSON.stringify(s.problems));
+   await s.context.close();await browser.close();browser=null;
+   report.interactions.push(engine+" mobile trace and screenshot viewer smoke checks passed.");
+ }
  const notfound=await fetch(origin+"/unavailable-route/");check(notfound.status===404&&(await notfound.text()).includes("Page not found."),"404 route failed");
  check(readFileSync(join(root,"robots.txt"),"utf8").includes("Disallow: /"),"Preview robots guard missing");
  check(readFileSync(join(root,"_headers"),"utf8").includes("X-Robots-Tag: noindex"),"Preview response guard missing");
