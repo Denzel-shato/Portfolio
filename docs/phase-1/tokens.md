@@ -16,14 +16,14 @@ Control boundaries use `--secondary` or `--ink`, not `--rule`. Status is always 
 | Family | Role | Weights |
 |---|---|---|
 | Schibsted Grotesk | Display, interface, body on homepage | 400, 500, 600 |
-| Newsreader | Case-study reading, About | 400, 400 italic |
+| Newsreader | Case-study reading, About, heading accents, numerals | 400, 400 italic |
 | IBM Plex Mono | Identifiers only (`escalationStatus`, model IDs) | 400 |
 
 Fallbacks: `system-ui, sans-serif` · `Georgia, serif` · `ui-monospace, monospace`. Self-host in production (all SIL OFL).
 
 | Style | Desktop size/line, tracking | Mobile |
 |---|---|---|
-| Display | 96/96, -0.035em, 500 | 46/48, -0.03em |
+| Display | fluid 54–85px, 1.06, -0.035em, 500 | 46/48, -0.03em |
 | H2 | 52/56, -0.025em, 500 | 34/38 |
 | H3 | 26/32, -0.01em, 600 | 22/28 |
 | Lead | 22/32, 400 | 19/29 |
@@ -51,7 +51,8 @@ Intermediate: below 900px adopt the mobile structure with 32px margins.
 ## Lines, shape, motion, focus
 - Rules 1px; section openers 1px `--ink`.
 - Radius: 2px controls and plates. No shadows.
-- Motion: ≤120ms opacity/colour; removed under `prefers-reduced-motion`.
+- Motion: durations and mobile values in `art-direction.md`; easing `cubic-bezier(.2,.7,.2,1)`; removed under `prefers-reduced-motion`.
+- Accent: Newsreader italic 400 in `--blue` (white on the contact field). Project numerals 128px desktop / 80px mobile.
 - Focus: 2px solid `--blue`, 3px offset.
 - Targets: minimum 44×44px.
 - Buttons: primary `--ink` fill, white text; secondary is an underlined text link.

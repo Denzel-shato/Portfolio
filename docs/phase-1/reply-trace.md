@@ -3,7 +3,7 @@
 Source of truth: `Denzel-shato/ai-support-desk` @ `b38ae7c` (`n8n/code/*.js`, `n8n/ai-support-desk-automation.json`).
 The intake workflow in that repo is documented as a **proposal**: partly exercised in a sandbox n8n with stubbed services, not verified live. The trace must be labelled accordingly.
 
-On-page label (always visible): **"Illustrative trace. Synthetic requests, run through the routing rules in the repository. Not live traffic."**
+On-page label (always visible): **"Simulation with synthetic requests. No email is sent or delivered."** Each outcome also carries the badge **"Simulation · no email is sent"**, headlines use "Would…", and the email block is headed **"Simulated email preview. Not sent."** Outcomes below describe what the code would route, not actual delivery.
 
 ## What the real pipeline does
 1. Config check, input validation (name ≤100, email ≤254, message ≤5,000), rate limit. Refused requests stop here.
@@ -20,7 +20,7 @@ Note: an older table in `docs/n8n-intake-workflow.md` allows `partially_covered`
 
 ## Interaction
 - Three tabs (real buttons, `role="tablist"`, arrow keys): **Covered**, **Urgent**, **Unverifiable step**. Default: Covered.
-- Each scenario shows four static rows: Request → Model proposes → Code checks → Outcome. Switching replaces content instantly (optional 120 ms opacity; none under `prefers-reduced-motion`). No autoplay, no typing effect.
+- Each scenario shows four static rows: Request → Model proposes → Code checks → Simulated outcome. On tab change, checks and outcome step in (see `art-direction.md`; none under `prefers-reduced-motion`). No autoplay, no typing effect.
 - Without JavaScript, all three render stacked.
 - Mobile: tabs become a full-width segmented row; rows stack; the outcome is never below a horizontal scroll.
 
@@ -30,23 +30,23 @@ Note: an older table in `docs/n8n-intake-workflow.md` allows `partially_covered`
 - Request (Avery): "The password reset email never arrived."
 - Model proposes: Low · Question · covered · article "Password reset email has not arrived" · 2 steps.
 - Code checks: priority eligible ✓ · fully covered ✓ · article found ✓ · both sentences in article ✓ · no links or addresses ✓
-- Outcome: `escalationStatus: not_required`. Customer email "We've received your support request":
+- Simulated outcome: `escalationStatus: not_required`. Would send the customer email "We've received your support request":
   > Hello Avery, … We found guidance in our knowledge base that may help with your request.
   > Article: Password reset email has not arrived
   > 1. Check your spam or junk folder for the reset message.
   > 2. Wait five minutes before requesting another reset email.
   > These steps are general guidance and may not resolve your issue.
-- Caveat shown: "Wording is verified. Whether it is the right article is not."
+- Caveat (stated in the case study; the homepage links to it): "Wording is verified. Whether it is the right article is not."
 
 ### 2. Urgent — escalation
 - Request (Jordan): "Nobody on our team can sign in since this morning."
 - Model proposes: Urgent · Bug · not covered.
 - Code checks: priority is Urgent → human review (this alone is sufficient).
-- Outcome: `escalationStatus: required`, reason "High-priority ticket requires faster attention". Staff email. **The customer gets no email** until an agent approves a reply in the dashboard.
+- Simulated outcome: `escalationStatus: required`, reason "High-priority ticket requires faster attention". Would email staff. **The customer would get no email** until an agent approves a reply in the dashboard.
 
 ### 3. Unverifiable step — escalation
 - Request (Sam): "My CSV export is stuck on Preparing."
 - Model proposes: Medium · Bug · covered · step "Clear your browser cache and start the export again."
 - Article actually says: "Refresh the reports page and start the export again."
 - Code checks: priority eligible ✓ · article found ✓ · step in article ✗ (`step_not_in_article`)
-- Outcome: `escalationStatus: required`. Staff email; model prose kept as an editable draft; no customer email.
+- Simulated outcome: `escalationStatus: required`. Would email staff and keep the model prose as an editable draft; no customer email.

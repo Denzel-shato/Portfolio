@@ -1,33 +1,30 @@
-# Decisions awaiting Dee's approval
+# Decisions
 
-Prices and terms checked 2026-12-03; confirm on the provider's page before buying.
+## Approved by Dee, 2026-12-03
+| Topic | Decision | Still to set up (before launch) |
+|---|---|---|
+| Hosting | Cloudflare | Account and project; no deployment in Phase 1 |
+| Domain email | Zoho Mail, `hello@denzelshato.com` | Create mailbox, SPF, DKIM, DMARC, test send and receive. The mockups already show the address, so it must work before publishing |
+| Booking | Cal.com | Create the account and event type, then supply the real URL. No booking link or availability is shown until then |
+| Pricing | Hidden | — |
+| WhatsApp | Secondary to email (`wa.me/263788687437`, from the current site) | — |
+| About | "Self-taught" removed; no availability or time-zone overlap claims | — |
 
-## 1. Hosting — recommend Cloudflare (static assets on Workers/Pages)
-The site is commercial, so Vercel's free Hobby plan, intended for non-commercial use, is the wrong fit; Vercel Pro lists developer seats at $20 per user/month. Cloudflare documents static asset requests as free and unlimited. Alternative: Vercel Pro, if Phase 2 uses Next.js server features and you prefer one platform.
+Reference links (checked 2026-12-03; confirm terms before buying):
 - https://developers.cloudflare.com/workers/static-assets/billing-and-limitations
-- https://vercel.com/docs/plans/hobby
-- https://vercel.com/docs/limits/fair-use-guidelines (re-read the commercial-use wording; the fetched copy did not include it)
-
-## 2. Domain email — recommend Zoho Mail Lite, `dee@denzelshato.com`
-Listed by Capterra at $1 per user/month (billing term and regional price need confirming with Zoho). Alternative: Google Workspace if you want Google Calendar and Docs on the same identity, at higher cost. Set up SPF, DKIM, and DMARC. Confirm that you own `denzelshato.com` and can pay from Zimbabwe.
 - https://www.capterra.com/p/174694/Zoho-Mail/pricing/
-
-## 3. Booking — recommend Cal.com free plan
-Its own comparison lists unlimited links, bookings, and calendar connections on the free plan, against one link and one calendar for Calendly free. That source is Cal.com's, so verify. One 30-minute "Introductory call", with UK and US Eastern windows. Link out; no embed. Email remains the primary contact.
 - https://cal.com/blog/is-calendly-free
 
-## 4. Content approvals
-1. Headline "Software that knows when to hand off to a person." Alternative: "Custom software and automation, with the failure paths designed."
+## Awaiting approval
+1. Headline: "Software, SaaS, and automation for work that has to hold up."
 2. The three case-study decisions, rejected alternatives, and costs come from repository code and docs. Confirm they reflect your reasoning and that you can defend each in a call.
-3. The repository shows audit-driven revisions. If AI tools or an external review contributed materially, decide how to describe your role. The copy currently says "design and development".
-4. "Self-taught" in About: keep or remove.
-5. Do you want availability hours for US and UK calls published?
-6. Process promises "an agreed period for fixing launch issues" and a written scope: confirm you will offer both.
-7. Keep the Gmail address until domain email works; keep or drop WhatsApp (dropped in this draft).
-8. Are the Taskly and ChatFlow repositories public and clean enough to link? Check history for credentials.
-9. Add live demo links? None are included, because none were verified.
+3. If AI tools or an external review contributed materially to AI Support Desk, decide how to describe your role. The copy says "design and development".
+4. Process promises a written scope and "an agreed period for fixing launch issues": confirm you will offer both.
+5. Taskly "In development": confirm that status.
+6. Are the Taskly and ChatFlow repositories public and clean enough to link? Check history for credentials.
+7. Taskly and ChatFlow detailed caveats are kept in `copy.md` project notes; their case studies do not exist yet. The homepage keeps a short status line for each.
 
-## 5. Before launch (not Phase 2 design blockers)
+## Before launch (not Phase 2 design blockers)
 - Capture the screenshots in `assets.md`.
 - Verify AI Support Desk end to end; only then change its status line.
 - Resolve profile-read rules in Taskly and ChatFlow before inviting anyone with real data.

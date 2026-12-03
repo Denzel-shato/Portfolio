@@ -7,26 +7,28 @@ Branch: `phase-1/content-and-art-direction` (from `phase-0/truth-and-fixes`). No
 - Full-page renders: `mockups/previews/` (1440 and 390).
 - Approvals: `decisions.md`.
 
+## Revision 2 (2026-12-03)
+Broader headline; commercial homepage copy with detailed caveats moved to the case study and project notes; "self-taught" removed; italic accents, numerals, ink-blue contact field and safeguarded motion; trace outcomes labeled simulated; Cloudflare, Zoho (`hello@denzelshato.com`), Cal.com and hidden pricing recorded as approved; WhatsApp secondary.
+
 ## Status against acceptance criteria
 | Criterion | Status |
 |---|---|
-| Copy complete, no placeholders | Drafted in full; awaiting approval (`decisions.md` §4) |
+| Copy complete, no placeholders | Revised; awaiting approval (`decisions.md`) |
 | Designs at both viewports | Ready for review, with labeled capture plates in place of product screenshots |
-| Product screenshots, free of personal data | **Not done.** None exist in the repositories; see `assets.md` |
-| Reply trace matches workflow | Three scenarios run through `build-ticket.js` and `prepare-email.js` @ `b38ae7c` with stubbed model output |
-| Type, color, spacing documented | Done (`tokens.md`) |
-| Hosting, email, booking recommendations | Documented; awaiting approval |
+| Product screenshots, free of personal data | **Not done.** See `assets.md` |
+| Reply trace matches workflow | Routing unchanged; labeled as simulation |
+| Type, color, spacing, motion documented | Done |
+| Hosting, email, booking | Approved; none set up yet |
 
-**Phase 1 is not complete until the required captures are in the designs and the decisions are approved.**
+**Phase 1 is not complete until the required captures are in the designs and the remaining approvals are given.**
 
-## Verification, 2026-12-03
-- Mockups: no horizontal overflow at 1440 or 390, no script errors, no external requests, trace tabs switch, no link or button under 44px high.
-- `ai-support-desk` tests without installing dependencies: 241 of 255 reported tests passed; the 14 failures include missing `next` / `firebase-admin` packages. This is not a full run; the earlier 371/371 report was not reproduced.
-- No live Gemini, Firestore, Gmail, or deployment check. Taskly and ChatFlow claims come from their READMEs, rules, and the Phase 0 register.
-- No separate redesign strategy document was found on the Phase 0 branch; `docs/flagship-evidence.md` and this brief were used.
+## Verification, revision 2
+- Mockups: no horizontal overflow or script errors at 1440 and 390; no external requests on load; no link or button under 44px high.
+- Motion: animations run with no preference, none run with reduced motion, content ends fully visible; all three trace panels show without JavaScript. Preview PNGs are captured with reduced motion; open the HTML to see motion. Not tested on a physical phone.
+- Routing evidence from the first pass (`ai-support-desk` @ `b38ae7c`) was not re-run.
 
 ## Next steps
-1. Dee answers `decisions.md`.
+1. Dee answers the open items in `decisions.md`; set up the Zoho mailbox and Cal.com, and add the booking link once its URL exists.
 2. Capture the Required items in `assets.md` with synthetic data; save to `docs/phase-1/captures/`.
 3. Replace the `cap(...)` plates in `mockups/build.py` with those images, with separate mobile crops.
 4. Rebuild: `npm pack @fontsource-variable/schibsted-grotesk@5.3.0 @fontsource-variable/newsreader@5.3.0 @fontsource/ibm-plex-mono@5.3.0` in a temp folder, unpack each into a folder named after its tarball (versions are in the paths in `build.py`; Plex was fetched as 5.3.0), then `FONTS_DIR=<that folder> python3 docs/phase-1/mockups/build.py`. The tarballs are not project dependencies.
