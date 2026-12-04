@@ -159,6 +159,10 @@ try{
  }
  report.interactions.push("All "+localLinks.size+" distinct internal links and cross-page fragments resolve.");
  const form=await open(390,844);await load(form,routes[7]);const fp=form.page;
+ const bookingLink=fp.getByRole("link",{name:"Book a consultation"});
+ check(await bookingLink.count()===1,"Missing or duplicate consultation link");
+ check(await bookingLink.getAttribute("href")==="https://cal.com/denzel-shato/introductory-consultation","Incorrect consultation URL");
+ report.interactions.push("Contact consultation link points to the configured external booking page (no booking submitted).");
  const prepare=fp.getByRole("button",{name:"Prepare email draft"});
  await prepare.click();
  check(await fp.locator("#brief-name").evaluate(e=>!e.validity.valid),"Required name not validated");
@@ -179,6 +183,7 @@ try{
  check(!form.problems.length,JSON.stringify(form.problems));await form.context.close();
  const contactNojs=await open(390,844,{javaScriptEnabled:false});await contactNojs.page.goto(origin+"/contact/");
  check(await contactNojs.page.locator('a[href="mailto:hello@denzelshato.com"]').count()>0,"No-JS email fallback missing");
+ check(await contactNojs.page.getByRole("link",{name:"Book a consultation"}).count()===1,"No-JS booking link missing");
  check(await contactNojs.page.locator("form").count()===0,"No-JS form could submit unexpectedly");await contactNojs.context.close();
  report.interactions.push("Enquiry validation, local draft composition, stale-draft invalidation and no-JS email fallback passed; no email was sent.");
  // Phase 4 interaction checks: each enhancement must preserve native fallback behavior.

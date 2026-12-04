@@ -1,5 +1,5 @@
 // Keep launch-dependent contact details centralized.
-export const CONTACT={email:"hello@denzelshato.com",emailHref:"mailto:hello@denzelshato.com",whatsapp:"https://wa.me/263788687437",github:"https://github.com/Denzel-shato"} as const;
+export const CONTACT={email:"hello@denzelshato.com",emailHref:"mailto:hello@denzelshato.com",consultationHref:"https://cal.com/denzel-shato/introductory-consultation",whatsapp:"https://wa.me/263788687437",github:"https://github.com/Denzel-shato"} as const;
 export const SUPPORT_CASE="/work/ai-support-desk/";
 export const NAVIGATION=[{label:"Work",href:"/work/"},{label:"Services",href:"/services/"},{label:"Process",href:"/#process"},{label:"About",href:"/about/"},{label:"Contact",href:"/contact/"}] as const;
 export const SERVICES=[
