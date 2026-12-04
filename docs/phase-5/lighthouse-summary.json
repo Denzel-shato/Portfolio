@@ -1,0 +1,78 @@
+{
+  "complete": true,
+  "environment": "Local CI static export with Brotli/gzip; preview noindex remains enabled. SEO can be penalized for intentional noindex. This is not field data or a deployed Cloudflare test.",
+  "audits": [
+    {
+      "route": "/",
+      "device": "mobile",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 69,
+      "lcpMs": 764.1103,
+      "cls": 0,
+      "totalBlockingTimeMs": 135,
+      "indexingAudit": 0
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 69,
+      "lcpMs": 205.4422,
+      "cls": 0,
+      "totalBlockingTimeMs": 0,
+      "indexingAudit": 0
+    },
+    {
+      "route": "/work/",
+      "device": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 69,
+      "lcpMs": 754.069,
+      "cls": 0,
+      "totalBlockingTimeMs": 89,
+      "indexingAudit": 0
+    },
+    {
+      "route": "/work/ai-support-desk/",
+      "device": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 69,
+      "lcpMs": 757.4568999999999,
+      "cls": 0,
+      "totalBlockingTimeMs": 67.5,
+      "indexingAudit": 0
+    },
+    {
+      "route": "/work/taskly/",
+      "device": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 69,
+      "lcpMs": 754.4443000000001,
+      "cls": 0,
+      "totalBlockingTimeMs": 67.5,
+      "indexingAudit": 0
+    },
+    {
+      "route": "/contact/",
+      "device": "mobile",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 761.2977000000001,
+      "cls": 0,
+      "totalBlockingTimeMs": 125,
+      "indexingAudit": 0
+    }
+  ]
+}

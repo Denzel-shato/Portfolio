@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "original": "SD-00-overview-desktop.webp",
+    "file": "SD-00-overview-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 50702,
+    "sha256": "bdc241f0537f05c907d013dfd31bb4a795f0ae4ae1ffd9f53f6991f0d970873a"
+  },
+  {
+    "original": "SD-01-blocked-reply-desktop.webp",
+    "file": "SD-01-blocked-reply-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 46180,
+    "sha256": "0019c6a4a72463e61fb584ec6394eee06bff309690fc168a7ed62e38f8d0e455"
+  },
+  {
+    "original": "SD-02-escalations-desktop.webp",
+    "file": "SD-02-escalations-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 76070,
+    "sha256": "f65d0ff2c7bb0c8376bcde81cb91de2f8e949739f549f5fc54460716e66e2846"
+  },
+  {
+    "original": "SD-03-knowledge-desktop.webp",
+    "file": "SD-03-knowledge-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 43336,
+    "sha256": "906eec48d70c6758f3b4c56fbf5c1934473ff02a8d7524983d09460e60f2a65d"
+  },
+  {
+    "original": "SD-04-delivery-unknown-desktop.webp",
+    "file": "SD-04-delivery-unknown-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 56914,
+    "sha256": "95d94e85ae4ca00b0637ad608ff9ff6b14c84488bde46276800ef45235193e32"
+  },
+  {
+    "original": "TK-00-agency-overview-desktop.webp",
+    "file": "TK-00-agency-overview-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 51322,
+    "sha256": "9ac3e9a5e29b828a648a9102b6c7fcc5a6c3b1acbc6a6fb7c4c447303f74e537"
+  },
+  {
+    "original": "TK-01-project-desktop.webp",
+    "file": "TK-01-project-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 43986,
+    "sha256": "3a31e0eaf3a91aa0acc4d0c1903484b9a8e16ab9fae11516077cb98bb73b1c99"
+  },
+  {
+    "original": "TK-02-invoice-desktop.webp",
+    "file": "TK-02-invoice-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 26886,
+    "sha256": "464c5158b91f5bf3b0ba9606ef3db09ba7be79d42c8d79f3bd8a82563e442cc6"
+  },
+  {
+    "original": "TK-03-client-portal-desktop.webp",
+    "file": "TK-03-client-portal-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 44582,
+    "sha256": "f355c2f4f534649605bf7d3c19a8edc5a5b0fee8ec627cb63ab25c75b60bf63c"
+  },
+  {
+    "original": "CF-01-conversation-desktop.webp",
+    "file": "CF-01-conversation-desktop-display-1440.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 28036,
+    "sha256": "83eda2c6b9148c3cd8de64350715c8de4e7369ebf880560f78eb8264056de27d"
+  }
+]
