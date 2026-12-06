@@ -10,7 +10,7 @@ const pm=localFont({src:"./fonts/plex-mono.woff2",weight:"400",display:"swap",va
 export const metadata: Metadata={
   metadataBase:new URL("https://denzelshato.com"),
   title:{default:"Denzel Shato — Software, SaaS & Automation Consultant",template:"%s | Denzel Shato"},
-  description:"Custom software, SaaS products, automation, and integrations for founders, SaaS companies, and development agencies.",
+  description:"Thoughtfully engineered custom software, SaaS products, automation, and integrations for businesses, founders, and individuals.",
   robots:{index:true,follow:true},
   openGraph:{type:"website",siteName:"Denzel Shato",locale:"en_US"},
 };

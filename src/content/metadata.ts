@@ -3,7 +3,7 @@ export const ORIGIN="https://denzelshato.com";
 const PAGES={
   "/": {
     "title": "Denzel Shato — Software, SaaS & Automation Consultant",
-    "description": "Custom software, SaaS products, automation, and integrations for founders, SaaS companies, and development agencies."
+    "description": "Thoughtfully engineered custom software, SaaS products, automation, and integrations for businesses, founders, and individuals."
   },
   "/work/": {
     "title": "Selected work",

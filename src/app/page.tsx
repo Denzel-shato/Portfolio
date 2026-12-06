@@ -10,7 +10,7 @@ function Opening(){
   return <section className="hero"><div className="wrap g">
     <p className="label side">Independent software developer and automation consultant</p>
     <h1 className="full" style={{marginTop:32}}><span className="ln">Software, SaaS, and automation </span><span className="ln">for work that <em>has to hold up.</em></span></h1>
-    <div className="main stack" style={{marginTop:48}}><p className="lead">I’m Denzel Shato. I help founders, SaaS companies, and development agencies turn a rough process or product idea into software people can use: scoped clearly, built carefully, and handed over properly.</p><div className="actions"><a className="btn" href="/contact/">Discuss a project</a><a className="more" href="/work/">See the work</a></div></div>
+    <div className="main stack" style={{marginTop:48}}><p className="lead">I’m Denzel Shato. I work with businesses, ambitious founders, and individuals to turn ideas and complex challenges into thoughtfully engineered software, SaaS products, and intelligent automations — scoped clearly, built carefully, and handed over properly.</p><div className="actions"><a className="btn" href="/contact/">Discuss a project</a><a className="more" href="/work/">See the work</a></div></div>
     <div className="full index"><a href="#services"><b>Build</b><span>SaaS products and internal tools</span></a><a href="#services"><b>Automate</b><span>Workflows with human control</span></a><a href="#services"><b>Connect</b><span>APIs and business systems</span></a></div>
   </div></section>
 }
