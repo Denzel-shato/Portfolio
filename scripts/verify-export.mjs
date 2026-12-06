@@ -21,7 +21,7 @@ const server=createServer((req,res)=>{
     if(statSync(p).isDirectory())p=join(p,"index.html");
     const data=readFileSync(p);
     const type=mime[extname(p)]||"application/octet-stream";
-    res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","Content-Security-Policy":csp,"X-Robots-Tag":"noindex, nofollow","X-Content-Type-Options":"nosniff"});
+    res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","Content-Security-Policy":csp,"X-Content-Type-Options":"nosniff"});
     res.end(data);
   }catch{res.writeHead(404,{"Content-Type":"text/html; charset=utf-8"});res.end(readFileSync(join(root,"404.html")));}
 });
@@ -84,7 +84,7 @@ async function geometry(s,width,route){
   });
   check(info.scrollWidth<=width+1&&info.bodyWidth<=width+1,route.name+" "+width+" overflow "+JSON.stringify(info));
   check(info.h1===1,"Expected exactly one h1");
-  check(info.robots?.includes("noindex"),"Preview indexing guard missing");
+  check(info.robots?.includes("index")&&!info.robots.includes("noindex")&&info.robots.includes("follow")&&!info.robots.includes("nofollow"),"Production page must be indexable");
   check(info.canonical==="https://denzelshato.com"+route.path,"Canonical missing or incorrect: "+route.path);
   check(info.description&&info.ogImage==="https://denzelshato.com/social-card.png","SEO metadata incomplete: "+route.path);
   check(!info.cspViolations.length,"CSP violations: "+JSON.stringify(info.cspViolations));
@@ -283,27 +283,18 @@ try{
  check((await cp.evaluate(()=>navigator.clipboard.readText())).includes("A fictional brief for clipboard verification."),"Clipboard content incorrect");
  check(!copy.problems.length,JSON.stringify(copy.problems));await copy.context.close();
  report.interactions.push("Draft review focus and actual clipboard copy passed; no message sent.");
- // Confirm the demo access pages and clipboard behavior without connecting to live applications.
- for(const route of [routes[2],routes[3],routes[4]]){
-   const s=await open(390,844,{permissions:["clipboard-read","clipboard-write"]});await load(s,route);
-   const section=s.page.locator("#demo-access");
-   check(await section.count()===1,"Demo access missing "+route.path);
-   const live=section.getByRole("link",{name:/Explore live demo/});
-   check((await live.getAttribute("href")).startsWith("https://"),"Hosted URL missing");
-   check(await live.getAttribute("target")==="_blank","Live project should open separately");
-   if(route.name==="taskly-case"){
-     check(await section.locator(".demo-credentials").count()===0,"Invented Taskly account");
-     check((await section.innerText()).includes("does not currently have a shared demo account"),"Taskly access note missing");
-   }else{
-     const code=section.locator("dd code");
-     check(await code.count()===2,"Two demo fields required");
-     await section.getByRole("button",{name:"Copy demo password"}).click();
-     await section.getByText("Password copied.",{exact:true}).waitFor();
-     check(await s.page.evaluate(()=>navigator.clipboard.readText())===await code.nth(1).innerText(),"Demo clipboard mismatch");
-   }
+ // Verify the temporarily restricted hosted demonstrations without contacting external services.
+ for(const route of [routes[0],routes[1],routes[2],routes[3],routes[4]]){
+   const s=await open(390,844);await load(s,route);
+   const links=s.page.getByRole("link",{name:/Request a guided demo/});
+   check(await links.count()>0,"Guided demo link missing "+route.path);
+   for(const link of await links.all())check(await link.getAttribute("href")==="/contact/","Guided demo must lead to contact");
+   check(await s.page.locator(".demo-credentials").count()===0,"Public demo credentials exposed");
+   check(await s.page.locator('a[href*="ai-support-desk-seven.vercel.app"],a[href*="tasklyproject.vercel.app"],a[href*="chat-flow-41057.web.app"],a[href*="automation.denzelshato.com"],a[href*="n8n.cloud/form/"]').count()===0,"Direct demo or intake link exposed");
+   if(route.name.endsWith("-case"))check(await s.page.locator("#demo-access").count()===1,"Demo access note missing");
    check(!s.problems.length,JSON.stringify(s.problems));await s.context.close();
  }
- report.interactions.push("Hosted project links, correct demo-account availability and password copy tested locally without signing into hosted services.");
+ report.interactions.push("Guided demo links and absence of public credentials/direct hosted demo links verified.");
  check((await fetch(origin+"/social-card.png")).ok,"Social preview image missing");
  const sitemap=await(await fetch(origin+"/sitemap.xml")).text();
  for(const route of routes)check(sitemap.includes("<loc>https://denzelshato.com"+route.path+"</loc>"),"Missing sitemap route "+route.path);
@@ -336,9 +327,11 @@ try{
    report.interactions.push(engine+" mobile trace and screenshot viewer smoke checks passed.");
  }
  const notfound=await fetch(origin+"/unavailable-route/");check(notfound.status===404&&(await notfound.text()).includes("Page not found."),"404 route failed");
- check(readFileSync(join(root,"robots.txt"),"utf8").includes("Disallow: /"),"Preview robots guard missing");
- check(readFileSync(join(root,"_headers"),"utf8").includes("X-Robots-Tag: noindex"),"Preview response guard missing");
- report.interactions.push("Static 404 and preview indexing guards verified.");
+ const robots=readFileSync(join(root,"robots.txt"),"utf8");
+ check(robots.includes("Allow: /")&&!robots.includes("Disallow: /")&&robots.includes("Sitemap: https://denzelshato.com/sitemap.xml"),"Production robots.txt incorrect");
+ const headers=readFileSync(join(root,"_headers"),"utf8");
+ check(!headers.split("\n/404.html")[0].includes("X-Robots-Tag: noindex")&&headers.includes("/404.html\n  X-Robots-Tag: noindex, nofollow"),"Production response indexing policy incorrect");
+ report.interactions.push("Static 404 and production indexing policy verified.");
  report.complete=true;checkpoint();console.log(JSON.stringify(report,null,2));
 }catch(e){report.error=String(e);checkpoint();throw e;}
 finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}

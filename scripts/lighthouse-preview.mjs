@@ -15,7 +15,7 @@ const server=createServer((req,res)=>{
   if(p!==root&&!p.startsWith(root+sep))throw Error("outside root");
   if(statSync(p).isDirectory())p=join(p,"index.html");
   let data=readFileSync(p);const ext=extname(p);
-  const headers={"Content-Type":mime[ext]||"application/octet-stream","X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":csp,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Vary":"Accept-Encoding"};
+  const headers={"Content-Type":mime[ext]||"application/octet-stream","Content-Security-Policy":csp,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Vary":"Accept-Encoding"};
   if([".html",".css",".js",".json",".txt",".svg",".xml"].includes(ext)){
    const accept=String(req.headers["accept-encoding"]||"");
    if(accept.includes("br")){data=brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:5}});headers["Content-Encoding"]="br"}
@@ -26,7 +26,7 @@ const server=createServer((req,res)=>{
 });
 await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
 const origin="http://127.0.0.1:"+server.address().port;
-const summary={complete:false,environment:"Local CI static export with Brotli/gzip; preview noindex remains enabled. SEO can be penalized for intentional noindex. This is not field data or a deployed Cloudflare test.",audits:[]};
+const summary={complete:false,environment:"Local CI static export with Brotli/gzip; production indexing enabled. This is not field data or a deployed Cloudflare test.",audits:[]};
 const checkpoint=()=>writeFileSync(join(dest,"lighthouse-summary.json"),JSON.stringify(summary,null,2)+"\n");
 checkpoint();
 try{

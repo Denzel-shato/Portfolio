@@ -35,7 +35,7 @@ const PAGES={
   },
   "/privacy/": {
     "title": "Privacy",
-    "description": "How this portfolio preview handles information and contact enquiries."
+    "description": "How this portfolio handles information and contact enquiries."
   }
 } as const;
 export function pageMetadata(path:keyof typeof PAGES):Metadata{

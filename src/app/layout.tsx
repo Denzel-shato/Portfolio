@@ -11,7 +11,7 @@ export const metadata: Metadata={
   metadataBase:new URL("https://denzelshato.com"),
   title:{default:"Denzel Shato — Software, SaaS & Automation Consultant",template:"%s | Denzel Shato"},
   description:"Custom software, SaaS products, automation, and integrations for founders, SaaS companies, and development agencies.",
-  robots:{index:false,follow:false},
+  robots:{index:true,follow:true},
   openGraph:{type:"website",siteName:"Denzel Shato",locale:"en_US"},
 };
 export const viewport: Viewport={themeColor:"#F4F5F3"};
