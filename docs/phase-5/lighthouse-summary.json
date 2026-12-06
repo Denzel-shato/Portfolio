@@ -5,13 +5,13 @@
     {
       "route": "/",
       "device": "mobile",
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 759.1795,
+      "lcpMs": 760.9970000000001,
       "cls": 0,
-      "totalBlockingTimeMs": 146,
+      "totalBlockingTimeMs": 82,
       "indexingAudit": 1
     },
     {
@@ -21,9 +21,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 203.5994,
+      "lcpMs": 205.0494,
       "cls": 0,
-      "totalBlockingTimeMs": 1,
+      "totalBlockingTimeMs": 0,
       "indexingAudit": 1
     },
     {
@@ -33,21 +33,21 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 753.8536999999999,
+      "lcpMs": 755.4090000000001,
       "cls": 0,
-      "totalBlockingTimeMs": 73.5,
+      "totalBlockingTimeMs": 49.5,
       "indexingAudit": 1
     },
     {
       "route": "/work/ai-support-desk/",
       "device": "mobile",
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 756.6826000000001,
+      "lcpMs": 753.8095000000001,
       "cls": 0,
-      "totalBlockingTimeMs": 135.32934999999998,
+      "totalBlockingTimeMs": 47,
       "indexingAudit": 1
     },
     {
@@ -57,9 +57,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 757.4465,
+      "lcpMs": 758.085,
       "cls": 0,
-      "totalBlockingTimeMs": 72,
+      "totalBlockingTimeMs": 47.5,
       "indexingAudit": 1
     },
     {
@@ -69,9 +69,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 757.4487999999999,
+      "lcpMs": 756.6466,
       "cls": 0,
-      "totalBlockingTimeMs": 137,
+      "totalBlockingTimeMs": 95,
       "indexingAudit": 1
     }
   ]
