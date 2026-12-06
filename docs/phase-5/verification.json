@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "sourceCommit": "dfaebe3958a06f9e81cf34d1e58d703bb88ab466",
-  "checkedAt": "2026-12-04T19:57:57.934Z",
+  "sourceCommit": "5f058de14b196cea078c1d438230d011b2553220",
+  "checkedAt": "2026-12-06T11:12:48.172Z",
   "viewportChecks": [
     {
       "route": "/",
@@ -1094,17 +1094,17 @@
     "Canonical, description, OG metadata, sitemap and CSP checked across the preview routes.",
     "Firefox mobile trace and screenshot viewer smoke checks passed.",
     "WebKit mobile trace and screenshot viewer smoke checks passed.",
-    "Static 404 and preview indexing guards verified."
+    "Static 404 and production indexing policy verified."
   ],
   "initialBudgets": [
     {
       "route": "/",
       "width": 390,
-      "estimatedInitialTransferBytes": 376243,
+      "estimatedInitialTransferBytes": 376238,
       "compressedJavaScriptBytes": 142196,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 366545,
+      "estimatedBrotliTransferBytes": 366544,
       "brotliJavaScriptBytes": 133528,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1112,11 +1112,11 @@
     {
       "route": "/work/",
       "width": 390,
-      "estimatedInitialTransferBytes": 495166,
+      "estimatedInitialTransferBytes": 495163,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 485788,
+      "estimatedBrotliTransferBytes": 485787,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1124,11 +1124,11 @@
     {
       "route": "/work/ai-support-desk/",
       "width": 390,
-      "estimatedInitialTransferBytes": 370678,
+      "estimatedInitialTransferBytes": 370689,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 360263,
+      "estimatedBrotliTransferBytes": 360289,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1136,11 +1136,11 @@
     {
       "route": "/work/taskly/",
       "width": 390,
-      "estimatedInitialTransferBytes": 467413,
+      "estimatedInitialTransferBytes": 467409,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 457834,
+      "estimatedBrotliTransferBytes": 457829,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1148,11 +1148,11 @@
     {
       "route": "/work/chatflow/",
       "width": 390,
-      "estimatedInitialTransferBytes": 376331,
+      "estimatedInitialTransferBytes": 376326,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 366792,
+      "estimatedBrotliTransferBytes": 366794,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1160,11 +1160,11 @@
     {
       "route": "/services/",
       "width": 390,
-      "estimatedInitialTransferBytes": 322105,
+      "estimatedInitialTransferBytes": 322103,
       "compressedJavaScriptBytes": 138676,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 312936,
+      "estimatedBrotliTransferBytes": 312938,
       "brotliJavaScriptBytes": 130197,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1172,11 +1172,11 @@
     {
       "route": "/about/",
       "width": 390,
-      "estimatedInitialTransferBytes": 321040,
+      "estimatedInitialTransferBytes": 321037,
       "compressedJavaScriptBytes": 138676,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 311970,
+      "estimatedBrotliTransferBytes": 311965,
       "brotliJavaScriptBytes": 130197,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1184,11 +1184,11 @@
     {
       "route": "/contact/",
       "width": 390,
-      "estimatedInitialTransferBytes": 323108,
+      "estimatedInitialTransferBytes": 323106,
       "compressedJavaScriptBytes": 140885,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 313838,
+      "estimatedBrotliTransferBytes": 313845,
       "brotliJavaScriptBytes": 132217,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1196,11 +1196,11 @@
     {
       "route": "/privacy/",
       "width": 390,
-      "estimatedInitialTransferBytes": 321076,
+      "estimatedInitialTransferBytes": 321068,
       "compressedJavaScriptBytes": 138676,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 311932,
+      "estimatedBrotliTransferBytes": 311930,
       "brotliJavaScriptBytes": 130197,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1208,11 +1208,11 @@
     {
       "route": "/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 412947,
+      "estimatedInitialTransferBytes": 412942,
       "compressedJavaScriptBytes": 142196,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 403249,
+      "estimatedBrotliTransferBytes": 403248,
       "brotliJavaScriptBytes": 133528,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1220,11 +1220,11 @@
     {
       "route": "/work/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 468666,
+      "estimatedInitialTransferBytes": 468663,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 459288,
+      "estimatedBrotliTransferBytes": 459287,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1232,11 +1232,11 @@
     {
       "route": "/work/ai-support-desk/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 482056,
+      "estimatedInitialTransferBytes": 482067,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 471641,
+      "estimatedBrotliTransferBytes": 471667,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0.00046120916923868315
@@ -1244,11 +1244,11 @@
     {
       "route": "/work/taskly/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 437249,
+      "estimatedInitialTransferBytes": 437245,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 427670,
+      "estimatedBrotliTransferBytes": 427665,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1256,11 +1256,11 @@
     {
       "route": "/work/chatflow/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 369471,
+      "estimatedInitialTransferBytes": 369466,
       "compressedJavaScriptBytes": 139443,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 359932,
+      "estimatedBrotliTransferBytes": 359934,
       "brotliJavaScriptBytes": 130889,
       "brotliJsTargetMet": false,
       "observedCLS": 0.0007366721322016461
@@ -1268,11 +1268,11 @@
     {
       "route": "/services/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 322105,
+      "estimatedInitialTransferBytes": 322103,
       "compressedJavaScriptBytes": 138676,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 312936,
+      "estimatedBrotliTransferBytes": 312938,
       "brotliJavaScriptBytes": 130197,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1280,11 +1280,11 @@
     {
       "route": "/about/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 321040,
+      "estimatedInitialTransferBytes": 321037,
       "compressedJavaScriptBytes": 138676,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 311970,
+      "estimatedBrotliTransferBytes": 311965,
       "brotliJavaScriptBytes": 130197,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1292,11 +1292,11 @@
     {
       "route": "/contact/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 323108,
+      "estimatedInitialTransferBytes": 323106,
       "compressedJavaScriptBytes": 140885,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 313838,
+      "estimatedBrotliTransferBytes": 313845,
       "brotliJavaScriptBytes": 132217,
       "brotliJsTargetMet": false,
       "observedCLS": 0
@@ -1304,11 +1304,11 @@
     {
       "route": "/privacy/",
       "width": 1440,
-      "estimatedInitialTransferBytes": 321076,
+      "estimatedInitialTransferBytes": 321068,
       "compressedJavaScriptBytes": 138676,
       "transferTargetMet": true,
       "jsTargetMet": false,
-      "estimatedBrotliTransferBytes": 311932,
+      "estimatedBrotliTransferBytes": 311930,
       "brotliJavaScriptBytes": 130197,
       "brotliJsTargetMet": false,
       "observedCLS": 0

@@ -1,6 +1,6 @@
 {
   "complete": true,
-  "environment": "Local CI static export with Brotli/gzip; preview noindex remains enabled. SEO can be penalized for intentional noindex. This is not field data or a deployed Cloudflare test.",
+  "environment": "Local CI static export with Brotli/gzip; production indexing enabled. This is not field data or a deployed Cloudflare test.",
   "audits": [
     {
       "route": "/",
@@ -8,11 +8,11 @@
       "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 69,
-      "lcpMs": 764.1103,
+      "seo": 100,
+      "lcpMs": 759.1795,
       "cls": 0,
-      "totalBlockingTimeMs": 135,
-      "indexingAudit": 0
+      "totalBlockingTimeMs": 146,
+      "indexingAudit": 1
     },
     {
       "route": "/",
@@ -20,11 +20,11 @@
       "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 69,
-      "lcpMs": 205.4422,
+      "seo": 100,
+      "lcpMs": 203.5994,
       "cls": 0,
-      "totalBlockingTimeMs": 0,
-      "indexingAudit": 0
+      "totalBlockingTimeMs": 1,
+      "indexingAudit": 1
     },
     {
       "route": "/work/",
@@ -32,23 +32,23 @@
       "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 69,
-      "lcpMs": 754.069,
+      "seo": 100,
+      "lcpMs": 753.8536999999999,
       "cls": 0,
-      "totalBlockingTimeMs": 89,
-      "indexingAudit": 0
+      "totalBlockingTimeMs": 73.5,
+      "indexingAudit": 1
     },
     {
       "route": "/work/ai-support-desk/",
       "device": "mobile",
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 69,
-      "lcpMs": 757.4568999999999,
+      "seo": 100,
+      "lcpMs": 756.6826000000001,
       "cls": 0,
-      "totalBlockingTimeMs": 67.5,
-      "indexingAudit": 0
+      "totalBlockingTimeMs": 135.32934999999998,
+      "indexingAudit": 1
     },
     {
       "route": "/work/taskly/",
@@ -56,11 +56,11 @@
       "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 69,
-      "lcpMs": 754.4443000000001,
+      "seo": 100,
+      "lcpMs": 757.4465,
       "cls": 0,
-      "totalBlockingTimeMs": 67.5,
-      "indexingAudit": 0
+      "totalBlockingTimeMs": 72,
+      "indexingAudit": 1
     },
     {
       "route": "/contact/",
@@ -68,11 +68,11 @@
       "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 66,
-      "lcpMs": 761.2977000000001,
+      "seo": 100,
+      "lcpMs": 757.4487999999999,
       "cls": 0,
-      "totalBlockingTimeMs": 125,
-      "indexingAudit": 0
+      "totalBlockingTimeMs": 137,
+      "indexingAudit": 1
     }
   ]
 }
