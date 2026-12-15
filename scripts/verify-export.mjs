@@ -126,14 +126,20 @@ try{
  const feature=await open(390,844);
  await load(feature,routes[0]);
  const home=feature.page;
- await home.getByRole("link",{name:/Experience Bottleneck/}).click();
- const picker=home.locator(".bn-picker button");
- check(await picker.count()===5,"Five business choices expected");
- for(let i=0;i<5;i++){
-   await picker.nth(i).click();
-   await home.locator(".bn fieldset button").first().click();
-   check((await home.locator(".bn-outcome").innerText()).includes("→"),"Missing comparison");
+ await home.getByRole("button",{name:"Try a round"}).click();
+ const round=home.getByRole("dialog",{name:"Online store"});
+ await round.waitFor({state:"visible"});
+ const results=[[40,19],[11,24],[30,27],[30,14],[18,24]];
+ const game=home.locator("#bottleneck dialog");
+ for(const pair of results){
+   for(const [i,value] of pair.entries()){
+     await game.locator("fieldset button").nth(i).click();
+     check((await game.getByRole("status").innerText()).includes("→ "+value+" "),"Incorrect comparison");
+   }
+   await game.getByRole("button",{name:"Next business"}).click();
  }
+ await game.getByRole("button",{name:"Close round"}).click();
+ check(!await game.isVisible(),"Round failed to close");
  await feature.context.close();
  const mobile=await open(390,844);await load(mobile,routes[2]);const p=mobile.page;
  const tabs=p.getByRole("tab");await tabs.first().waitFor();
