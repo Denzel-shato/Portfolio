@@ -288,6 +288,10 @@ window.onhashchange=()=>{
 }
 drawLaunch()
 restart()
+if(!location.hash && new URLSearchParams(location.search).get("estimate")==="1"){
+ history.replaceState(null,"",location.pathname)
+ startDiagnostic()
+}
 
 ;
 // access.js

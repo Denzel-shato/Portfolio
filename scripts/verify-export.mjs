@@ -126,7 +126,12 @@ try{
  const feature=await open(390,844);
  await load(feature,routes[0]);
  const home=feature.page;
- await home.getByRole("link",{name:"Play Bottleneck"}).click();
+ await home.getByRole("link",{name:"Use my own numbers"}).click();
+ await home.getByRole("heading",{name:"Where does work pile up?"}).waitFor();
+ await home.getByRole("dialog").getByRole("button",{name:/Online store/}).click();
+ await home.getByRole("heading",{name:"How busy is your team?"}).waitFor();
+ await load(feature,routes[0]);
+ await home.getByRole("link",{name:"Explore five workflows"}).click();
  await home.waitForURL("**/bottleneck/");
  check(await home.locator("#launch .pick").count()===5,"Missing business choices");
  await home.getByRole("button",{name:/Online store Get/}).click();
