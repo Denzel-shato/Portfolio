@@ -44,32 +44,32 @@
     "file": "TK-00-agency-overview-desktop-display-1440.webp",
     "width": 1440,
     "height": 900,
-    "bytes": 56686,
-    "sha256": "743a24f42032d4e31a0ca8cd9b9af4cee91d6e4eebb399a9ddfc753422c4a4ab"
+    "bytes": 54258,
+    "sha256": "047746e6f595b47acace165e9a49e44bffc7aa45b63dc3ddb3014a4f60ad0e9e"
   },
   {
     "original": "TK-01-project-desktop.webp",
     "file": "TK-01-project-desktop-display-1440.webp",
     "width": 1440,
     "height": 900,
-    "bytes": 55502,
-    "sha256": "8eb7970f6a69b0024adae3445b733deaf281bf4f849780f410f858907178eac2"
+    "bytes": 52978,
+    "sha256": "8dd4d8e3245f3164f966e1f8554db6e801135128e8ce121ba90beaa21d1f1f6c"
   },
   {
     "original": "TK-02-invoice-desktop.webp",
     "file": "TK-02-invoice-desktop-display-1440.webp",
     "width": 1440,
     "height": 900,
-    "bytes": 37062,
-    "sha256": "979421046df069ae467bc0de3498d294fa3200832d9df32cc2f894e1aa5a8678"
+    "bytes": 35186,
+    "sha256": "62910f30178a9336f7ed92e98b77f14ab4578d41ed5a23ea65a80c98372b3088"
   },
   {
     "original": "TK-03-client-portal-desktop.webp",
     "file": "TK-03-client-portal-desktop-display-1440.webp",
     "width": 1440,
     "height": 900,
-    "bytes": 44560,
-    "sha256": "64594ee2a2eba510124326f6f2f39fc37a338d2f12c8ce76dad82bdd12e74b39"
+    "bytes": 42378,
+    "sha256": "ca597ce6c95f2b3efa891cc71f10f185ae0428862a1b7624b7552425a639d7da"
   },
   {
     "original": "CF-01-conversation-desktop.webp",
