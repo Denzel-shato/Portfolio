@@ -171,7 +171,13 @@ try{
  for(const href of localLinks){
    const u=new URL(href);const response=await fetch(u.origin+u.pathname);
    check(response.ok,"Broken local route "+u.pathname);
-   if(u.hash){
+   if(u.pathname==="/bottleneck/" && u.hash==="#shipping"){
+     const game=await open(390,844);
+     await game.page.goto(href);
+     await game.page.getByRole("button",{name:/Courier labels/}).waitFor();
+     check(!game.problems.length,JSON.stringify(game.problems));
+     await game.context.close();
+   }else if(u.hash){
      const html=await response.text();const id=decodeURIComponent(u.hash.slice(1));
      check(html.includes('id="'+id+'"'),"Broken cross-page anchor "+u.pathname+u.hash);
    }
