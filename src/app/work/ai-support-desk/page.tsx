@@ -2,7 +2,8 @@ import {DemoAccess} from "@/components/live-project";
 import {pageMetadata} from "@/content/metadata";
 import {CONTACT} from "@/content/site";
 import {CONSTRAINTS,DECISIONS,FAILURE_CASES,LIMITATIONS,NEXT_STEPS} from "@/content/support-case";
-import {CaseSection,Evidence} from "@/components/section";
+import {ReplyTrace} from "@/components/reply-trace";
+import {CaseSection,Evidence,SectionHeading} from "@/components/section";
 import {ProductFigure} from "@/components/product-figure";
 
 export const metadata=pageMetadata("/work/ai-support-desk/");
@@ -21,6 +22,7 @@ export default function SupportCase(){
   <DemoAccess slug="ai-support-desk"/>
   <div className="wrap"><ProductFigure id="SD / 03" desktop="SD-02-escalations-desktop" mobile="SD-02-escalations-mobile" title="A queue for human review" description="The escalated requests, their priorities and recorded reasons. The covered request is not escalated." mobileDescription="Escalation totals, urgent and high-priority counts, and tickets awaiting attention." alt="AI Support Desk escalation queue with fictional tickets and escalation statistics." eager/></div>
   <CaseSection number="02" label="Problem"><h2>When can a reply leave unread?</h2><p>Support requests arrive unsorted. Some match an answer the team has already written; others are urgent or unfamiliar. A language model can sort and draft quickly, but its output can be wrong, malformed, or steered by whatever a stranger typed into the form. The question I designed around was not how to generate a reply. It was when a reply can leave without anyone reading it.</p></CaseSection>
+    <section className="trace" id="reply-trace"><div className="wrap"><SectionHeading label="Reply trace"><h2>Watch the system <em>decide.</em></h2><p className="lead">Good automation knows its boundaries. Pick a request and see what AI Support Desk would automate and what it would hand to a person.</p></SectionHeading><p className="caveat" style={{margin:"48px 0 12px"}}>Simulation with synthetic requests. No email is sent or delivered.</p><ReplyTrace/></div></section>
   <CaseSection number="03" label="Constraints"><h2>What the design has to survive.</h2><Items items={CONSTRAINTS}/></CaseSection>
   <CaseSection number="04" label="Engineering decisions"><h2>Three decisions that shape it.</h2><Decision index={0}/></CaseSection>
   <Evidence label="04.1 · Grounding and review"><div className="evidence-grid">

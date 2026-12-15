@@ -32,7 +32,7 @@ const checkpoint=()=>writeFileSync(join(output,"verification.json"),JSON.stringi
 checkpoint();
 const check=(ok,message)=>{if(!ok)throw Error(message)};
 const routes=[
- {name:"homepage",path:"/",count:5},
+ {name:"homepage",path:"/",count:4},
  {name:"work",path:"/work/",count:3},
  {name:"support-case",path:"/work/ai-support-desk/",count:5},
  {name:"taskly-case",path:"/work/taskly/",count:4},
@@ -64,7 +64,7 @@ async function open(width,height,opts={}){
 async function load(s,route){
   await s.page.goto(origin+route.path,{waitUntil:"networkidle"});
   await s.page.evaluate(()=>document.fonts.ready);
-  if(route.name==="homepage")await s.page.getByRole("tab",{name:"Covered"}).waitFor({state:"visible"});
+  if(route.name==="support-case")await s.page.getByRole("tab",{name:"Covered"}).waitFor({state:"visible"});
   if(route.name==="contact")await s.page.getByRole("button",{name:"Prepare email draft"}).waitFor({state:"visible"});
 }
 async function images(s){
@@ -123,7 +123,19 @@ try{
    }
    checkpoint();await s.context.close();
  }
- const mobile=await open(390,844);await load(mobile,routes[0]);const p=mobile.page;
+ const feature=await open(390,844);
+ await load(feature,routes[0]);
+ const home=feature.page;
+ await home.getByRole("link",{name:/Experience Bottleneck/}).click();
+ const picker=home.locator(".bn-picker button");
+ check(await picker.count()===5,"Five business choices expected");
+ for(let i=0;i<5;i++){
+   await picker.nth(i).click();
+   await home.locator(".bn fieldset button").first().click();
+   check((await home.locator(".bn-outcome").innerText()).includes("→"),"Missing comparison");
+ }
+ await feature.context.close();
+ const mobile=await open(390,844);await load(mobile,routes[2]);const p=mobile.page;
  const tabs=p.getByRole("tab");await tabs.first().waitFor();
  for(let i=0;i<3;i++){await tabs.nth(i).click();check(await tabs.nth(i).getAttribute("aria-selected")==="true","Wrong trace selection");check(await p.locator('[role=tabpanel]:visible').count()===1,"Trace panel count");}
  await tabs.nth(2).press("ArrowRight");check(await tabs.nth(0).getAttribute("aria-selected")==="true","Keyboard wrap");
@@ -135,11 +147,11 @@ try{
  await p.waitForURL("**/work/ai-support-desk/");
  check(await p.getByRole("heading",{name:"AI Support Desk",exact:true,level:1}).count()===1,"Case navigation failed");
  check(!mobile.problems.length,JSON.stringify(mobile.problems));report.interactions.push("Three scenarios, arrow-key navigation, mobile menu close and real case study navigation passed.");await mobile.context.close();
- const nojs=await open(390,844,{javaScriptEnabled:false});await nojs.page.goto(origin+"/");
+ const nojs=await open(390,844,{javaScriptEnabled:false});await nojs.page.goto(origin+routes[2].path);
  check(await nojs.page.locator(".trace-panel:visible").count()===3,"No-JS fallback missing scenarios");check(await nojs.page.locator(".tabs:visible").count()===0,"No-JS controls exposed");
  check(await nojs.page.locator(".shot").count()===5,"No-JS imagery missing");report.interactions.push("All three trace scenarios and five product figures remain available without JS.");await nojs.context.close();
  for(const width of [390,1440]){
-   const s=await open(width,width===390?844:900,{reducedMotion:"no-preference"});await load(s,routes[0]);await s.page.locator("#work .hero-plate").scrollIntoViewIfNeeded();await s.page.waitForTimeout(900);check(await s.page.locator("#work .hero-plate .shot").evaluate(e=>getComputedStyle(e).opacity==="1"),"Motion left evidence hidden");check(!s.problems.length,JSON.stringify(s.problems));report.interactions.push("Motion finishes visible at "+width+"px.");await s.context.close();
+   const s=await open(width,width===390?844:900,{reducedMotion:"no-preference"});await load(s,routes[0]);await s.page.locator("#work .project-media").scrollIntoViewIfNeeded();await s.page.waitForTimeout(900);check(await s.page.locator("#work .project-media .shot").evaluate(e=>getComputedStyle(e).opacity==="1"),"Motion left evidence hidden");check(!s.problems.length,JSON.stringify(s.problems));report.interactions.push("Motion finishes visible at "+width+"px.");await s.context.close();
  }
  // Verify all local links resolve, including cross-page fragments. Do not visit external services.
  const localLinks=new Set();
@@ -190,7 +202,7 @@ try{
  for(const width of [390,1440]){
    const s=await open(width,width===390?844:900);
    await load(s,routes[0]);
-   const link=s.page.locator('#work .hero-plate a[data-capture-link]:visible');
+   const link=s.page.locator('#work .project-media a[data-capture-link]:visible');
    await link.scrollIntoViewIfNeeded();
    const href=await link.getAttribute("href");
    check(href.includes(width<900?"-mobile.webp":"-desktop.webp"),"Wrong responsive inspector source");
@@ -218,14 +230,15 @@ try{
  }
  const imageFallback=await open(390,844,{javaScriptEnabled:false});
  await imageFallback.page.goto(origin+"/");
- const direct=await imageFallback.page.locator("#work .hero-plate a[data-capture-link]:visible").getAttribute("href");
+ const direct=await imageFallback.page.locator("#work .project-media a[data-capture-link]:visible").getAttribute("href");
  check(direct.endsWith("-mobile.webp")&&(await fetch(origin+direct)).ok,"No-JS native screenshot link missing");
+ await imageFallback.page.goto(origin+routes[2].path);
  check(await imageFallback.page.locator(".trace-controls:visible").count()===0,"No-JS replay controls visible");
  report.interactions.push("No-JS screenshot link resolves to the mobile asset; replay controls are hidden.");
  await imageFallback.context.close();
 
  const traceMotion=await open(1440,900,{reducedMotion:"no-preference"});
- await load(traceMotion,routes[0]);
+ await load(traceMotion,routes[2]);
  const tr=traceMotion.page;
  await tr.locator("#tr").scrollIntoViewIfNeeded();
  await tr.getByRole("tab",{name:"Unverifiable step"}).click();
@@ -324,10 +337,11 @@ try{
        await s.context.close();
      }
    }
-   const s=await open(390,844);await load(s,routes[0]);
+   const s=await open(390,844);await load(s,routes[2]);
    await s.page.getByRole("tab",{name:"Urgent"}).click();
    check(await s.page.locator("#s2:visible").count()===1,engine+" trace selection failed");
-   const link=s.page.locator("#work .hero-plate a[data-capture-link]:visible");
+   await load(s,routes[0]);
+   const link=s.page.locator("#work .project-media a[data-capture-link]:visible");
    await link.click();await s.page.getByRole("dialog").waitFor({state:"visible"});
    await s.page.getByRole("button",{name:"Close",exact:false}).click();
    await s.page.getByRole("dialog").waitFor({state:"hidden"});
