@@ -5,7 +5,8 @@ import {CONTACT,PROCESS,SERVICES,SUPPORT_CASE} from "@/content/site";
 import {ProductFigure} from "@/components/product-figure";
 import {ProjectNumber} from "@/components/section";
 import {Bottleneck} from "@/components/bottleneck";
-import {NORTHLINE_LEAD,NORTHLINE_LIVE_FIGURE,NORTHLINE_HOME_SUMMARY,NORTHLINE_STATUS,NORTHLINE_SUBTITLE} from "@/content/northline-case";
+import {NORTHLINE_LEAD,NORTHLINE_LIVE_FIGURE,NORTHLINE_STATUS,NORTHLINE_SUBTITLE} from "@/content/northline-case";
+import {NorthlineIntro} from "@/components/northline-intro";
 
 function Opening(){
   return <section className="hero"><div className="wrap g">
@@ -16,12 +17,11 @@ function Opening(){
   </div></section>
 }
 function Northline(){
-  return <section id="work"><div className="wrap g open rule"><div className="full g" style={{alignItems:"start"}}>
+  return <section id="work" style={{paddingTop:0}}><NorthlineIntro/><div className="wrap g open rule"><div className="full g" style={{alignItems:"start"}}>
     <div className="stack" style={{gridColumn:"8/13",gridRow:1}}>
       <ProjectNumber number={1} kind="Flagship project"/><h2>Northline</h2>
       <p className="label">{NORTHLINE_SUBTITLE}</p>
       <p className="lead">{NORTHLINE_LEAD}</p>
-      <p>{NORTHLINE_HOME_SUMMARY}</p>
       <p className="status">{NORTHLINE_STATUS}</p>
       <div className="actions project-actions"><LiveProjectLink slug="northline"/><a className="more" href="/work/northline/">Read the Northline case study</a></div>
     </div>

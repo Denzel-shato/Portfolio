@@ -1,0 +1,14 @@
+/* Northline introduction above the flagship project. Existing tokens, type and rules only. */
+.nl-intro{margin-bottom:96px}
+.nl-statement{grid-column:1/8}
+.nl-statement h2{max-width:14em}
+.nl-does{grid-column:9/13}
+.nl-does ul{list-style:none}
+.nl-does li{padding:14px 0;border-top:1px solid var(--rule);font-size:16px;line-height:24px}
+.nl-does li:first-child{border-top-color:var(--ink)}
+.nl-does li:last-child{border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.nl-benefits{grid-template-columns:repeat(4,minmax(0,1fr))}.nl-statement h2 em{white-space:nowrap}}
+@media(max-width:899px){
+ .nl-intro{margin-bottom:56px}
+ .nl-does{margin-top:32px}
+}
