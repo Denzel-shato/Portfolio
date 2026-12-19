@@ -5,8 +5,7 @@ import {CONTACT,PROCESS,SERVICES,SUPPORT_CASE} from "@/content/site";
 import {ProductFigure} from "@/components/product-figure";
 import {ProjectNumber} from "@/components/section";
 import {Bottleneck} from "@/components/bottleneck";
-import {NORTHLINE_LEAD,NORTHLINE_LIVE_FIGURE,NORTHLINE_STATUS,NORTHLINE_SUBTITLE} from "@/content/northline-case";
-import {NorthlineIntro} from "@/components/northline-intro";
+import {Northline} from "@/components/northline";
 
 function Opening(){
   return <section className="hero"><div className="wrap g">
@@ -15,18 +14,6 @@ function Opening(){
     <div className="main stack" style={{marginTop:48}}><p className="lead">I’m Denzel Shato. I work with businesses, ambitious founders, and individuals to turn ideas and complex challenges into thoughtfully engineered software, SaaS products, and intelligent automations — scoped clearly, built carefully, and handed over properly.</p><div className="actions"><a className="btn" href="/contact/">Discuss a project</a><a className="more" href="/work/">See the work</a></div></div>
     <div className="full index"><a href="#services"><b>Build</b><span>SaaS products and internal tools</span></a><a href="#services"><b>Automate</b><span>Workflows with human control</span></a><a href="#services"><b>Connect</b><span>APIs and business systems</span></a></div>
   </div></section>
-}
-function Northline(){
-  return <section id="work" style={{paddingTop:0}}><NorthlineIntro/><div className="wrap g open rule"><div className="full g" style={{alignItems:"start"}}>
-    <div className="stack" style={{gridColumn:"8/13",gridRow:1}}>
-      <ProjectNumber number={1} kind="Flagship project"/><h2>Northline</h2>
-      <p className="label">{NORTHLINE_SUBTITLE}</p>
-      <p className="lead">{NORTHLINE_LEAD}</p>
-      <p className="status">{NORTHLINE_STATUS}</p>
-      <div className="actions project-actions"><LiveProjectLink slug="northline"/><a className="more" href="/work/northline/">Read the Northline case study</a></div>
-    </div>
-    <div className="project-media gap-m" style={{gridColumn:"1/8",gridRow:1}}><ProductFigure {...NORTHLINE_LIVE_FIGURE}/></div>
-  </div></div></section>
 }
 function SupportDesk(){
   return <section style={{paddingTop:0}}><div className="wrap g open rule"><div className="full g" style={{alignItems:"start"}}>
