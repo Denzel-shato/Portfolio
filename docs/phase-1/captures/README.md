@@ -12,6 +12,8 @@ All images are genuine browser renders of the applications using fictional data 
 | Escalations | `SD-02-escalations-desktop.webp` | `SD-02-escalations-mobile.webp` (metrics only) |
 | Knowledge base | `SD-03-knowledge-desktop.webp` | `SD-03-knowledge-mobile-detail.webp` |
 | Uncertain delivery / reconciliation | `SD-04-delivery-unknown-desktop.webp` | `SD-04-delivery-unknown-mobile-detail.webp` |
+| Northline morning briefing | `NL-00-overview-desktop.webp` | same (not cropped) |
+| Northline live voice assistant | `NL-01-live-desktop.webp` | same (not cropped) |
 | Taskly agency dashboard | `TK-00-agency-overview-desktop.webp` | `TK-00-agency-overview-mobile.webp` |
 | Taskly project | `TK-01-project-desktop.webp` | `TK-01-project-mobile.webp` |
 | Taskly invoice | `TK-02-invoice-desktop.webp` | `TK-02-invoice-mobile.webp` |

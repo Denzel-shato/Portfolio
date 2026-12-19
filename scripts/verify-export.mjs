@@ -32,15 +32,16 @@ const checkpoint=()=>writeFileSync(join(output,"verification.json"),JSON.stringi
 checkpoint();
 const check=(ok,message)=>{if(!ok)throw Error(message)};
 const routes=[
- {name:"homepage",path:"/",count:4},
- {name:"work",path:"/work/",count:3},
+ {name:"homepage",path:"/",count:5},
+ {name:"work",path:"/work/",count:4},
  {name:"support-case",path:"/work/ai-support-desk/",count:5},
  {name:"taskly-case",path:"/work/taskly/",count:4},
  {name:"chatflow-case",path:"/work/chatflow/",count:4},
  {name:"services",path:"/services/",count:0},
  {name:"about",path:"/about/",count:0},
  {name:"contact",path:"/contact/",count:0},
- {name:"privacy",path:"/privacy/",count:0}
+ {name:"privacy",path:"/privacy/",count:0},
+ {name:"northline-case",path:"/work/northline/",count:2}
 ];
 const sizes=[320,390,600,768,899,900,1024,1280,1440,1920];
 let browser;

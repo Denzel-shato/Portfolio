@@ -2,8 +2,8 @@ import type {ReactNode} from "react";
 export function SectionHeading({label,children}:{label:string;children:ReactNode}){
   return <div className="g open rule"><p className="label side">{label}</p><div className="main stack">{children}</div></div>
 }
-export function ProjectNumber({number}:{number:1|2|3}){
-  return <div><span className="num" aria-hidden="true">{number}</span><p className="label">0{number} · Self-initiated project</p></div>
+export function ProjectNumber({number,kind="Self-initiated project"}:{number:1|2|3|4;kind?:string}){
+  return <div><span className="num" aria-hidden="true">{number}</span><p className="label">0{number} · {kind}</p></div>
 }
 export function CaseSection({number,label,children}:{number:string;label:string;children:ReactNode}){
   return <section><div className="wrap g open"><p className="label side">{number} · {label}</p><div className="read">{children}</div></div></section>

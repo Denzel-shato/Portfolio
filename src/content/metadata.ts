@@ -7,7 +7,11 @@ const PAGES={
   },
   "/work/": {
     "title": "Selected work",
-    "description": "Three self-initiated software projects: AI Support Desk, Taskly and ChatFlow."
+    "description": "Four software projects: Northline, AI Support Desk, Taskly and ChatFlow."
+  },
+  "/work/northline/": {
+    "title": "Northline",
+    "description": "A case study of Northline, an operations workspace with risk prioritization, order and dispatch management, and a conversational voice assistant."
   },
   "/work/ai-support-desk/": {
     "title": "AI Support Desk",

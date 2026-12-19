@@ -25,7 +25,7 @@ export function DemoAccess({slug}:{slug:LiveProjectSlug}){
        <p>Use the shared demonstration account to explore the hosted application. Other visitors may use this account. Please do not enter personal information, customer records or real business data.</p>
        <DemoCredentials {...account}/>
        {slug==="ai-support-desk"&&<p className="demo-note">This public demonstration is read-only. Explore the fictional tickets, responses and knowledge base; changes and outbound emails are disabled in the dashboard.</p>}
-     </>:<p>Taskly does not currently have a shared demo account. Open the hosted application to explore its sign-in and account setup experience.</p>}
+     </>:slug==="northline"?<p>Northline is publicly accessible and does not require demo credentials. Open the hosted application to explore it; all operational records are synthetic.</p>:<p>Taskly does not currently have a shared demo account. Open the hosted application to explore its sign-in and account setup experience.</p>}
      <div className="actions project-actions"><LiveProjectLink slug={slug}/></div>
    </div>
  </div>

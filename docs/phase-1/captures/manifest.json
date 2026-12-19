@@ -29,6 +29,11 @@
       "capturedAt": "2026-12-03T20:47:46.841Z",
       "fixtureClock": "2026-12-03T14:30:00.000Z",
       "originalCount": 6
+    },
+    "northline": {
+      "url": "https://operations-desk-ds26.effervescentmacaw4.chatgpt.site/",
+      "provenance": "Screenshots of the hosted application supplied by the site owner on 2026-12-18. Files are byte-identical to the supplied originals (no re-encode, resize or crop).",
+      "originalCount": 2
     }
   },
   "files": [
@@ -304,6 +309,28 @@
       "width": 780,
       "height": 1688,
       "bytes": 21100,
+      "crop": null
+    },
+    {
+      "file": "NL-01-live-desktop.webp",
+      "project": "northline",
+      "source": "northline-live.webp",
+      "sourceSha256": "8d0d7ff8b7827e44c5174f7dbc8873bebcd8ad8b60f5ce9af2fe6ff0aab75104",
+      "sha256": "8d0d7ff8b7827e44c5174f7dbc8873bebcd8ad8b60f5ce9af2fe6ff0aab75104",
+      "width": 1439,
+      "height": 819,
+      "bytes": 87576,
+      "crop": null
+    },
+    {
+      "file": "NL-00-overview-desktop.webp",
+      "project": "northline",
+      "source": "northline-overview.webp",
+      "sourceSha256": "b1929a11c5bc476a8eb01a7cd32dceaec7fdaf421682c2c496ce399784e7833a",
+      "sha256": "b1929a11c5bc476a8eb01a7cd32dceaec7fdaf421682c2c496ce399784e7833a",
+      "width": 1439,
+      "height": 819,
+      "bytes": 63066,
       "crop": null
     }
   ]
