@@ -61,8 +61,7 @@ function Process(){
 export default function Home(){
   return <>
     <Opening/>
-    <Bottleneck/>
-    <Northline/><SupportDesk/><Taskly/><ChatFlow/><Services/><Process/>
+    <Northline/><SupportDesk/><Taskly/><ChatFlow/><Bottleneck/><Services/><Process/>
     <section id="about" style={{paddingTop:0}}><div className="wrap g open rule"><p className="label side">About</p><div className="main"><p className="serif">I’m Denzel Shato, also known as Dee, an independent developer based in Harare, Zimbabwe. I like the point where product thinking meets engineering: making the common path simple and deciding what happens when it isn’t. I mostly build with Next.js, React, TypeScript, and Firebase.</p><a className="more" href="/about/">More about my approach</a></div></div></section>
     <section id="contact" className="contact"><div className="wrap g"><p className="label side">Contact</p><div className="main stack"><h2 className="big">Have something that <em>needs to work?</em></h2><p className="lead">Send a few lines about the problem, who uses the system, and your timing. Please leave out passwords and customer data.</p><p><a className="addr" href={CONTACT.emailHref}>{CONTACT.email}</a></p><div className="second"><a className="more" href="/contact/">Prepare an enquiry</a><a className="more" href={CONTACT.whatsapp}>Message on WhatsApp</a><a className="more" href={CONTACT.github}>GitHub</a></div></div></div></section>
   </>

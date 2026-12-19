@@ -132,7 +132,7 @@ try{
  await home.getByRole("dialog").getByRole("button",{name:/Online store/}).click();
  await home.getByRole("heading",{name:"How busy is your team?"}).waitFor();
  await load(feature,routes[0]);
- await home.getByRole("link",{name:"Explore five workflows"}).click();
+ await home.getByRole("link",{name:"Experience the simulation"}).click();
  await home.waitForURL("**/bottleneck/");
  check(await home.locator("#launch .pick").count()===5,"Missing business choices");
  await home.getByRole("button",{name:/Online store Get/}).click();

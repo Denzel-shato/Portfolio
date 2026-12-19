@@ -1,86 +1,45 @@
-"use client";
-
-import {useEffect, useRef, useState} from "react";
-import {createDepot} from "./depot";
+import {ProjectNumber} from "./section";
 import "./bottleneck.css";
 
-const play = "/bottleneck/";
-const cover = "/bottleneck/sets/shipping.webp";
-const sheet = "/bottleneck/crew/shipping.webp";
-
-function DepotPreview(){
-  const frame=useRef<HTMLCanvasElement>(null);
-  const [paused,setPaused]=useState(false);
-  const renderer=useRef<ReturnType<typeof createDepot>|null>(null);
-
-  useEffect(()=>{
-    const canvas=frame.current!;
-    const motion=matchMedia("(prefers-reduced-motion: reduce)");
-    motion.addEventListener("change",sync);
-    let visible=false, id=0, last=0;
-    function tick(now:number){
-      id=requestAnimationFrame(tick);
-      if(now-last<42)return;
-      const elapsed=Math.min(.4,(now-last)/1000);
-      last=now;
-      renderer.current?.(Math.min(.10,elapsed));
-    }
-    function sync(){
-      cancelAnimationFrame(id);
-      if(visible&&!document.hidden&&!paused&&!motion.matches){
-        renderer.current??=createDepot(canvas,sheet);
-        last=performance.now();
-        id=requestAnimationFrame(tick);
-      }
-    }
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
-    observer.observe(canvas);
-    document.addEventListener("visibilitychange",sync);
-    return ()=>{
-      observer.disconnect();cancelAnimationFrame(id);
-      document.removeEventListener("visibilitychange",sync);
-      motion.removeEventListener("change",sync);
-    };
-  },[paused]);
-
-  return <div className="depot">
-    <a className="depot-link" href={play+"#shipping"} aria-label="Explore the order fulfilment example in Bottleneck">
-      <img src={cover} loading="lazy" alt="" width="1672" height="942"/>
-      <canvas ref={frame} width="1254" height="707" aria-hidden="true"/>
-      <div className="depot-film" aria-hidden="true">
-        <span className="depot-caption">Orders ready in one simulated hour</span>
-        <div className="depot-measure">
-          <span>By hand</span><i><b style={{width:"37.5%"}}/></i><strong>15</strong>
-          <span>Automatic labels</span><i><b style={{width:"100%"}}/></i><strong>40</strong>
-        </div>
-      </div>
-    </a>
-    <button type="button" className="depot-pause" onClick={()=>setPaused(v=>!v)}
-      aria-label={paused?"Resume preview":"Pause preview"}>
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-        <path d={paused?"M4 2l10 6-10 6z":"M3 2h3v12H3zM10 2h3v12h-3z"}/>
-      </svg>
-    </button>
-  </div>
-}
+const play="/bottleneck/";
+// The supplied screenshot of the live simulation, served unaltered at its native size.
+const cover={src:"/bottleneck/cover-client-projects.webp",width:1439,height:819};
 
 export function Bottleneck(){
-  return <section className="bn" id="bottleneck" aria-labelledby="bn-title">
-    <div className="wrap">
-      <div className="bn-row open rule">
-        <DepotPreview/>
-        <div className="bn-copy">
-          <p className="label">How I approach automation</p>
-          <h2 id="bn-title">Bottleneck</h2>
-          <p className="lead">Where would custom software save your team the most time?</p>
-          <p>I built Bottleneck to show how I decide what’s worth automating. Take a shop where staff retype every delivery address.</p>
-          <p>I’d connect checkout to the courier so labels print automatically and staff only check incomplete addresses.</p>
-          <p>Compare two options for a task your team handles and estimate the hours each could save per month.</p>
-          <div className="bn-actions">
-            <a className="more" href={play}>Explore five workflows</a>
-            <a className="more" href={play+"?estimate=1"}>Use my own numbers</a>
-          </div>
+  return <section id="bottleneck" aria-labelledby="bn-title" style={{paddingTop:0}}>
+    <div className="wrap g open rule bn-project">
+      <div className="stack bn-title">
+        <ProjectNumber number={5} kind="Interactive demonstration"/>
+        <h2 id="bn-title">Bottleneck</h2>
+        <p className="bn-subtitle">Experience the value of <em>automation.</em></p>
+      </div>
+      <div className="stack bn-intro">
+        <p className="lead">Every business loses hours each week to repetitive manual work and process bottlenecks. Bottleneck makes that loss tangible, so you can experience what better systems change instead of taking my word for it.</p>
+        <p>I built it as an interactive business simulation. You step into a realistic scenario, make the operational decisions, and see how a manual process compares with an automated one: how routine tasks use up capacity, how a bottleneck holds back delivery, and what well-implemented automation gives back.</p>
+        <p>It is a working demonstration of how custom software and automation turn inefficient workflows into more reliable, scalable operations, and it is meant to be used, not just read about.</p>
+        <p className="status">A simulation with illustrative scenarios, not a record of client results.</p>
+        <div className="actions project-actions">
+          <a className="btn" href={play}>Experience the simulation <span aria-hidden="true">→</span></a>
+          <a className="more" href={play+"?estimate=1"}>Use my own numbers</a>
         </div>
+      </div>
+      <figure className="bn-cover">
+        <a href={play}>
+          <img src={cover.src} width={cover.width} height={cover.height} loading="lazy" decoding="async" alt="Bottleneck simulation, Client projects scenario. A panel titled “What would you automate?” offers two tasks for software to handle, filing uploads and sending receipts. A tally shows 20 files filed and 10 waiting after one hour by hand."/>
+        </a>
+        <figcaption>
+          <div>
+            <strong>Client projects scenario</strong>
+            <small>The task choice on the left, the results of working by hand on the right.</small>
+            <small>Screenshot of the live simulation.</small>
+          </div>
+          <span className="id">BN / 01</span>
+        </figcaption>
+      </figure>
+      <div className="three bn-experience">
+        <div><h3>Enter a realistic scenario</h3><p>Choose one of five businesses and start with the work done by hand, inside a simulated hour.</p></div>
+        <div><h3>Decide what software handles</h3><p>Pick the task to automate, then watch what it does to the queue, the finished work and what slips through.</p></div>
+        <div><h3>Compare the outcomes</h3><p>See manual and automated results side by side, then estimate the monthly time saved with your own numbers.</p></div>
       </div>
     </div>
   </section>
